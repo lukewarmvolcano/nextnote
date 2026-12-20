@@ -2479,9 +2479,10 @@ function nnDrawPass(name, entry, done, cb, opts) {
     var sc = document.createElement('canvas'); sc.width = 460; sc.height = 220;
     var t = sc.getContext('2d');
     function trr(px, py, w, h, r) { t.beginPath(); t.moveTo(px + r, py); t.arcTo(px + w, py, px + w, py + h, r); t.arcTo(px + w, py + h, px, py + h, r); t.arcTo(px, py + h, px, py, r); t.arcTo(px, py, px + w, py, r); t.closePath(); }
-    t.strokeStyle = INK; t.fillStyle = INK;
+    var SINK = '#00897B'; t.strokeStyle = SINK; t.fillStyle = SINK;
     t.font = "52px 'Saira Stencil One', 'Arial Black', sans-serif"; t.textAlign = 'center';
     var tw = Math.min(t.measureText('ACCESS GRANTED').width, 380), bw = tw + 60, bh = 150, bx = (460 - bw) / 2, by = 35;
+    t.save(); t.fillStyle = 'rgba(46,230,214,0.24)'; trr(bx, by, bw, bh, 12); t.fill(); t.restore();
     t.lineWidth = 7; trr(bx, by, bw, bh, 12); t.stroke();
     t.lineWidth = 2.5; trr(bx + 11, by + 11, bw - 22, bh - 22, 7); t.stroke();
     t.font = "800 17px Outfit, Arial, sans-serif"; t.fillText('N E X T   N O T E   2 0 2 7', 230, by + 44);
@@ -2492,7 +2493,7 @@ function nnDrawPass(name, entry, done, cb, opts) {
     var sd = 11;
     for (var i = 0; i < 800; i++) { sd = (sd * 9301 + 49297) % 233280; var px = (sd % 460); sd = (sd * 9301 + 49297) % 233280; var py = (sd % 220); sd = (sd * 9301 + 49297) % 233280; var pr = 0.6 + (sd % 25) / 10; t.globalAlpha = 0.5 + (sd % 50) / 100; t.beginPath(); t.arc(px, py, pr, 0, Math.PI * 2); t.fill(); }
     t.globalAlpha = 1; t.globalCompositeOperation = 'source-over';
-    x.save(); x.translate(sx, sy); x.rotate(-6 * Math.PI / 180); x.globalAlpha = 0.9;
+    x.save(); x.translate(sx, sy); x.rotate(-6 * Math.PI / 180); x.globalAlpha = 1;
     var scale = 0.86; x.drawImage(sc, -230 * scale, -110 * scale, 460 * scale, 220 * scale);
     x.restore();
   }
@@ -2518,6 +2519,13 @@ function nnDrawPass(name, entry, done, cb, opts) {
     x.fillStyle = INK; rr(cx + 22, cy + 26, cw, ch, 4); x.fill();
     var g = x.createLinearGradient(cx, cy, cx + cw, cy + ch); g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.5, '#ECE7DC'); g.addColorStop(1, '#FFFFFF');
     x.fillStyle = g; rr(cx, cy, cw, ch, 4); x.fill();
+    x.save(); rr(cx, cy, cw, ch, 4); x.clip();
+    x.lineWidth = 1.6;
+    x.strokeStyle = 'rgba(46,230,214,0.28)'; for (var r1 = 18; r1 < 1500; r1 += 19) { x.beginPath(); x.arc(cx + cw * 0.2, cy + ch * 1.1, r1, 0, Math.PI * 2); x.stroke(); }
+    x.strokeStyle = 'rgba(120,170,20,0.22)'; for (var r2 = 22; r2 < 1500; r2 += 23) { x.beginPath(); x.arc(cx + cw * 0.9, cy - ch * 0.1, r2, 0, Math.PI * 2); x.stroke(); }
+    var sd2 = 7; x.fillStyle = '#141414';
+    for (var k = 0; k < 9000; k++) { sd2 = (sd2 * 9301 + 49297) % 233280; var nx = cx + (sd2 % cw); sd2 = (sd2 * 9301 + 49297) % 233280; var ny = cy + (sd2 % ch); sd2 = (sd2 * 9301 + 49297) % 233280; x.globalAlpha = 0.03 + (sd2 % 60) / 1000; x.fillRect(nx, ny, 1.6, 1.6); }
+    x.globalAlpha = 1; x.restore();
     var band = x.createLinearGradient(cx, 0, cx + cw, 0); band.addColorStop(0, LIME); band.addColorStop(1, AQUA);
     x.fillStyle = band; x.fillRect(cx, cy, cw, 22);
     x.lineWidth = 6; x.strokeStyle = INK; rr(cx, cy, cw, ch, 4); x.stroke();
@@ -2529,8 +2537,7 @@ function nnDrawPass(name, entry, done, cb, opts) {
     if (entry) { x.textAlign = 'right'; x.fillText('ENTRY NO. ' + entry, cx + cw - 44, cy + 330); x.textAlign = 'left'; }
     var n = (name || '').trim() || 'Your name here';
     fit(n, "SIZEpx 'Permanent Marker', cursive", 92, cw - 88); x.fillText(n, cx + 44, cy + 430);
-    x.font = "800 26px Outfit, Arial, sans-serif"; x.fillText('IRELAND', cx + 44, cy + 494);
-    x.textAlign = 'right'; x.fillText('YOUR MUSIC. YOUR MOMENT.', cx + cw - 44, cy + 494);
+    x.font = "800 26px Outfit, Arial, sans-serif"; x.textAlign = 'left'; x.fillText('YOUR MUSIC. YOUR MOMENT.', cx + 44, cy + 494);
     var qs = 176, qy = cy + 528;
     qr(cx + 44, qy, qs); x.lineWidth = 4; x.strokeStyle = INK; x.strokeRect(cx + 44, qy, qs, qs);
     x.textAlign = 'center'; x.fillStyle = INK; x.font = "800 20px Outfit, Arial, sans-serif";
