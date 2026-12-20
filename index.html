@@ -408,7 +408,7 @@ function nnFit(){document.querySelectorAll('.passName').forEach(function(el){var
   window.addEventListener('message',function(e){
     if(!/tally\.so$/.test((e.origin||'').replace(/^https?:\/\//,''))) return;
     var d=e.data; if(typeof d==='string'){ try{ d=JSON.parse(d); }catch(x){ return; } }
-    if(d&&d.event==='Tally.FormResized'&&d.payload&&d.payload.height){ var fr=document.getElementById('tallyEntry'); if(fr){ var h=Math.ceil(d.payload.height)+24; fr.style.height=h+'px'; fr.setAttribute('height',h); fr.setAttribute('scrolling','no'); } return; }
+    if(d&&d.event==='Tally.FormResized'&&d.payload&&d.payload.height){ var fr=document.getElementById('tallyEntry'); if(fr){ var h=Math.ceil(d.payload.height)+64; fr.style.height=h+'px'; fr.setAttribute('height',h); fr.setAttribute('scrolling','no'); } return; }
     if(!d||d.event!=='Tally.FormSubmitted') return;
     var p=d.payload||{}, f=p.fields||[];
     var name=val(f,'artist or band name'), song=val(f,'link to your song'), entry=(p.id||p.submissionId||'').toString().slice(-6).toUpperCase();
