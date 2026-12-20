@@ -273,7 +273,7 @@ Wrap it in <a href="their website" target="_blank" rel="noopener"> if you want i
 <p class="tag" style="margin: 0; background: #141414; color: #FFFFFF">STEP 2 · THE ENTRY FORM</p>
 <h3 style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Your moment starts here</h3>
 <div class="tallywrap">
-<iframe id="tallyEntry" src="https://tally.so/embed/ArJZP0?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" scrolling="no" width="100%" height="2200" frameborder="0" marginheight="0" marginwidth="0" title="Enter Next Note 2027" style="display: block; border: 0"></iframe>
+<iframe id="tallyEntry" data-tally-src="https://tally.so/embed/ArJZP0?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Enter Next Note 2027" style="display: block; border: 0; width: 100%"></iframe>
 </div>
 <p style="margin: 0; font-size: 14px">Payment is handled securely by Stripe. Once you've paid, you land straight on your stamped All Access Pass. By entering you agree to the <a href="terms.html" style="color: #141414; font-weight: 800">terms and conditions</a>.</p>
 </div>
@@ -399,6 +399,8 @@ function nnFit(){document.querySelectorAll('.passName').forEach(function(el){var
   window.addEventListener('resize',nnFit); if(document.fonts)document.fonts.ready.then(nnFit); window.addEventListener('load',function(){setTimeout(nnFit,50);}); nnFit();
 })();
 </script>
+<script src="https://tally.so/widgets/embed.js"></script>
+<script>if(window.Tally)Tally.loadEmbeds();</script>
 <script>
 (function(){
   function val(fields, title){
