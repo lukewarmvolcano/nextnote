@@ -2567,10 +2567,11 @@ function nnDrawPass(name, entry, done, cb, opts) {
     x.fillStyle = INK; x.textAlign = 'center';
     if (story) {
       x.font = "56px 'Saira Stencil One', 'Arial Black', sans-serif"; x.fillText('SCAN THE CODE. PLAY THE SONG.', W / 2, 1650);
-      x.font = "800 36px Outfit, Arial, sans-serif"; x.fillText('#NextNoteComp   @nextnotemusic', W / 2, 1735);
-      x.fillText('nextnote.ie', W / 2, 1790);
+      x.font = "800 36px Outfit, Arial, sans-serif"; x.fillText('@nextnotemusic   @lukewarmvolcano', W / 2, 1735);
+      x.fillText('nextnote.ie   #NextNoteComp', W / 2, 1790);
     } else {
-      x.font = "800 34px Outfit, Arial, sans-serif"; x.fillText('nextnote.ie   #NextNoteComp   @nextnotemusic', W / 2, 1300);
+      x.font = "800 30px Outfit, Arial, sans-serif"; x.fillText('@nextnotemusic   @lukewarmvolcano', W / 2, 1290);
+      x.fillText('nextnote.ie   #NextNoteComp', W / 2, 1332);
     }
     c.toBlob(function (b) {
       if (cb) { cb(b); return; }
