@@ -17,6 +17,8 @@ input:focus{outline:3px solid #B6FF2E;outline-offset:3px}
 #nnLogo{cursor:pointer}
 #nnLogo:focus-visible,#nnMute:focus-visible,#fanDownload:focus-visible,#fanShare:focus-visible,#fanWA:focus-visible,#fanFB:focus-visible,#fanX:focus-visible,#fanCopy:focus-visible{outline:3px solid #B6FF2E;outline-offset:4px}
 #nnSwing{cursor:grab;touch-action:none;transform-origin:50% 0}
+.seepass{display:none;align-self:flex-start;background:#2EE6D6;color:#141414;font-weight:800;font-size:15px;padding:8px 12px;border-radius:2px;text-decoration:none}
+@media (pointer: coarse), (max-width: 900px){#nnSwing{touch-action:pan-y;cursor:default}.seepass.on{display:inline-block}#swingPivot{scroll-margin-top:24px}}
 #nnSwing:active{cursor:grabbing}
 .rec{position:relative;aspect-ratio:1.4 / 1;cursor:pointer;outline:none}
 .rec .sleeve{position:absolute;left:0;top:0;width:71%;aspect-ratio:1;border-radius:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;z-index:2;box-shadow:10px 10px 0 rgba(0,0,0,.45);transition:transform .4s ease}
@@ -108,7 +110,7 @@ form:has(#u18:checked) .parentBox{display:flex !important}
 <h1 style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: clamp(50px, 6.6vw, 96px); line-height: 0.95; letter-spacing: 1px">Your music.<br><span class="hl">Your moment.</span></h1>
 <p style="margin: 0; max-width: 560px; font-size: 21px">Ireland's music competition for emerging artists. Win a music video worth up to €5,000 and time in a real studio.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; max-width: 620px">
-<label style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 16px">Type your artist name to see your pass<input type="text" id="artistName" autocomplete="off" maxlength="24" style="background: #FFFFFF; border: 3px solid #141414; border-radius: 2px; padding: 15px 18px; color: #141414; font-size: 20px"></label>
+<label style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 16px">Type your artist name to see your pass<input type="text" id="artistName" autocomplete="off" maxlength="24" style="background: #FFFFFF; border: 3px solid #141414; border-radius: 2px; padding: 15px 18px; color: #141414; font-size: 20px"><a id="seePass" href="#swingPivot" class="seepass">See your pass below ↓</a></label>
 <a href="#enter" style="background: #B6FF2E; color: #141414; text-decoration: none; padding: 19px 28px; border-radius: 2px; font-weight: 800; font-size: 18px; border: 3px solid #141414">Enter to unlock it</a>
 </div>
 <p style="margin: -6px 0 0; font-size: 16px; font-weight: 600">Your pass gets stamped <span class="hl" style="font-weight: 800">ACCESS GRANTED</span> when you enter.</p>
@@ -520,7 +522,15 @@ function nnFit(){document.querySelectorAll('.passName').forEach(function(el){var
     if (reduce) {
       sw.addEventListener('click', function () { clatter(1); hideHint(); });
     } else {
+      var touchy = false; try { touchy = window.matchMedia('(pointer: coarse), (max-width: 900px)').matches; } catch (x) {}
+      if (touchy && hint) hint.textContent = 'TAP THE PASS';
+      sw.addEventListener('click', function (e) {
+        if (!touchy) return;
+        var p = pv.getBoundingClientRect();
+        om += (e.clientX < p.left ? 1 : -1) * 3.2; ac(); clatter(1.5); hideHint(); start();
+      });
       sw.addEventListener('pointerdown', function (e) {
+        if (touchy || e.pointerType === 'touch') return;
         drag = true; moved = 0; sx = e.clientX; sy = e.clientY;
         grab = angleAt(e.clientX, e.clientY); th0 = th; lastTh = th; lastT = performance.now();
         try { sw.setPointerCapture(e.pointerId); } catch (x) {}
@@ -599,6 +609,18 @@ function nnFit(){document.querySelectorAll('.passName').forEach(function(el){var
     }
   }
 })();
+
+  // Name box: on phones, show a link down to the pass once they start typing
+  (function () {
+    var inp = document.getElementById('artistName'), lk = document.getElementById('seePass');
+    if (!inp || !lk) return;
+    function upd() { lk.classList.toggle('on', inp.value.trim().length > 0); }
+    inp.addEventListener('input', upd); upd();
+    lk.addEventListener('click', function (e) {
+      var t = document.getElementById('swingPivot'); if (!t) return;
+      e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
 
 function nnDrawFan(name, cb) {
   var W = 1080, H = 1350;
