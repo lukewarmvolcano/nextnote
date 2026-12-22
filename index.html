@@ -142,6 +142,14 @@ form:has(#u18:checked) .parentBox{display:flex !important}
 </section>
 </div>
 
+<section id="dates" aria-label="Key dates" style="background: #B6FF2E; color: #141414; border-top: 3px solid #141414; border-bottom: 3px solid #141414">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px 14px">
+<div class="dstrip" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 24px"><div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 13px; letter-spacing: 1.5px">ENTRIES OPEN</p><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: clamp(20px, 2.4vw, 28px); line-height: 1">1 March 2027</p></div><div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 13px; letter-spacing: 1.5px">ENTRIES CLOSE</p><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: clamp(20px, 2.4vw, 28px); line-height: 1">30 May 2027</p></div><div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 13px; letter-spacing: 1.5px">TOP FIVE</p><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: clamp(20px, 2.4vw, 28px); line-height: 1">18 June 2027</p></div><div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 13px; letter-spacing: 1.5px">LIVE FINAL</p><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: clamp(20px, 2.4vw, 28px); line-height: 1">3 July 2027 *</p></div></div>
+<p style="margin: 10px 0 0; font-size: 12px; font-weight: 600; text-align: right">* Live final date may move once the venue is confirmed.</p>
+</div>
+</section>
+<style>@media (max-width: 700px){ .dstrip{ grid-template-columns: repeat(2, minmax(0, 1fr)) !important } #dates p[style*="text-align: right"]{ text-align: left !important } }</style>
+
 <!-- SPONSOR LOGOS: upload each logo next to this file, then put this inside a box in place of its label text:
 <img src="logo-name.png" alt="Sponsor name" style="max-width: 80%; max-height: 70%; object-fit: contain">
 Wrap it in <a href="their website" target="_blank" rel="noopener"> if you want it to link. Delete any boxes you do not need. -->
@@ -205,8 +213,8 @@ Wrap it in <a href="their website" target="_blank" rel="noopener"> if you want i
 <section id="remind" style="background: #2EE6D6; color: #141414; border-top: 3px solid #141414; border-bottom: 3px solid #141414">
 <div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center; justify-content: space-between">
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; align-self: flex-start; background: #141414; color: #FFFFFF; padding: 8px 16px; font-family: 'Special Elite', monospace; font-size: 15px; letter-spacing: 1px; transform: rotate(-2deg)">ENTRIES OPEN 1 MARCH 2027</p>
-<h2 style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: clamp(40px, 5vw, 66px); line-height: 1.05">Get a heads up when entries open</h2>
+<p style="margin: 0; align-self: flex-start; background: #141414; color: #FFFFFF; padding: 8px 16px; font-family: 'Special Elite', monospace; font-size: 15px; letter-spacing: 1px; transform: rotate(-2deg)">NOT READY YET?</p>
+<h2 style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: clamp(40px, 5vw, 66px); line-height: 1.05">Don’t miss your shot</h2>
 <p style="margin: 0; max-width: 520px">Leave your email and we'll send you two emails: one when entries open, and one a week before they close. That's it.</p>
 </div>
 <form id="remindForm" novalidate class="taped" style="flex: 1 1 440px; background: #FFFFFF; color: #141414; border: 3px solid #141414; border-radius: 2px; padding: 26px; box-shadow: 8px 8px 0 #141414; display: flex; flex-direction: column; gap: 14px">
@@ -272,17 +280,7 @@ fetch(URL,{method:'POST',body:fd,mode:'no-cors'}).then(done).catch(function(){bt
 </div>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 80px">
-<h2 style="margin: 0 0 32px; font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: clamp(44px, 6vw, 84px); line-height: 1">Key dates</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<div style="background: #FFFFFF; color: #141414; border: 3px solid #F2EEE6; border-radius: 2px; overflow: hidden; display: flex; flex-direction: column"><p style="margin: 0; background: #B6FF2E; color: #141414; border-bottom: 3px solid #141414; padding: 10px 20px; font-weight: 800; font-size: 14px; letter-spacing: 2px">ENTRIES OPEN</p><p style="margin: 0; padding: 18px 20px; font-family: 'Saira Stencil One', sans-serif; font-size: 26px">1 March 2027</p></div>
-<div style="background: #FFFFFF; color: #141414; border: 3px solid #F2EEE6; border-radius: 2px; overflow: hidden; display: flex; flex-direction: column"><p style="margin: 0; background: #2EE6D6; color: #141414; border-bottom: 3px solid #141414; padding: 10px 20px; font-weight: 800; font-size: 14px; letter-spacing: 2px">ENTRIES CLOSE</p><p style="margin: 0; padding: 18px 20px; font-family: 'Saira Stencil One', sans-serif; font-size: 26px">30 May 2027</p></div>
-<div style="background: #FFFFFF; color: #141414; border: 3px solid #F2EEE6; border-radius: 2px; overflow: hidden; display: flex; flex-direction: column"><p style="margin: 0; background: #F2EEE6; color: #141414; border-bottom: 3px solid #141414; padding: 10px 20px; font-weight: 800; font-size: 14px; letter-spacing: 2px">TOP FIVE</p><p style="margin: 0; padding: 18px 20px; font-family: 'Saira Stencil One', sans-serif; font-size: 26px">18 June 2027</p></div>
-<div style="background: #2EE6D6; color: #141414; border: 3px solid #F2EEE6; border-radius: 2px; overflow: hidden; display: flex; flex-direction: column"><p style="margin: 0; background: #141414; color: #B6FF2E; border-bottom: 3px solid #141414; padding: 10px 20px; font-weight: 800; font-size: 14px; letter-spacing: 2px">WINNER ANNOUNCED</p><p style="margin: 0; padding: 18px 20px; font-family: 'Saira Stencil One', sans-serif; font-size: 26px">3 July 2027 *</p></div>
-</div>
-<p style="margin: 18px 0 0; font-size: 15px; color: #BDB6AC">* Live final. The date may change once the venue is confirmed.</p>
 
-</section>
 
 <section id="enter" style="background: #141414; color: #FFFFFF">
 <style>@media (min-width: 900px){ #enter .stickyside{ position: sticky; top: 32px; align-self: flex-start } }</style>
