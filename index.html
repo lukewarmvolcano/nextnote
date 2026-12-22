@@ -25,13 +25,14 @@ input:focus{outline:3px solid #B6FF2E;outline-offset:3px}
 .rec .sleeve{position:absolute;left:0;top:0;width:71%;aspect-ratio:1;border-radius:3px;padding:24px 24px 24px 38px;box-sizing:border-box;border-left:14px solid rgba(20,20,20,.22);background-clip:padding-box;display:flex;flex-direction:column;z-index:2;box-shadow:10px 10px 0 rgba(0,0,0,.45);transition:transform .4s ease}
 .rec .vinyl{position:absolute;left:2%;top:2%;width:67%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,#E9E9E6,#C9B6FF,#2EE6D6,#F4F4F0,#B6FF2E,#FFD9A8,#E9E9E6,#C9B6FF,#2EE6D6,#F4F4F0,#E9E9E6);box-shadow:0 0 0 2px #BDBDB8,6px 8px 16px rgba(0,0,0,.6);transform:translateX(26%) rotate(0deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center}
 .rec .vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,0) 0 2px,rgba(255,255,255,.12) 2px 3px),conic-gradient(from 30deg,rgba(255,255,255,0),rgba(255,255,255,.55) 8%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 50%,rgba(255,255,255,.45) 58%,rgba(255,255,255,0) 68%)}
-.rec .vlabel{position:relative;width:46%;aspect-ratio:1;border-radius:50%;display:flex;align-items:flex-start;justify-content:center;padding-top:9%;box-sizing:border-box;box-shadow:0 0 0 2px rgba(20,20,20,.15)}
-.rec .vlabel::after{content:"";position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;border-radius:50%;background:#141414;box-shadow:0 0 0 8px rgba(235,235,230,.75),0 0 0 9px rgba(20,20,20,.25);transform:translate(-50%,-50%)}
-.rec .vlabel span{font-family:'Saira Stencil One',sans-serif;font-size:11px;letter-spacing:1px;color:#141414}
-.rec:hover .vinyl,.rec.out .vinyl,.rec:focus-visible .vinyl{transform:translateX(52%) rotate(200deg)}
+.rec .vlabel{position:relative;width:46%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:flex-end;padding:0 4% 0 0;box-sizing:border-box;box-shadow:0 0 0 2px rgba(20,20,20,.15)}
+.rec .vlabel::after{content:"";position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;border-radius:50%;background:#141414;box-shadow:0 0 0 8px rgba(235,235,230,.75),0 0 0 9px rgba(20,20,20,.25);transform:translate(-50%,-50%)}
+.rec .vlabel span{font-family:'Saira Stencil One',sans-serif;font-size:clamp(10px,1vw,13px);letter-spacing:1px;line-height:1.05;color:#141414;width:min-content;text-align:center}
+.rec:hover .vinyl,.rec.out .vinyl,.rec:focus-visible .vinyl{transform:translateX(58%) rotate(360deg)}
 .rec:hover .sleeve,.rec.out .sleeve{transform:translateX(-4px) rotate(-1.5deg)}
 .rec:focus-visible .sleeve{outline:3px solid #FFFFFF;outline-offset:4px}
 @media (prefers-reduced-motion: reduce){.rec .vinyl,.rec .sleeve{transition:none}}
+@media (max-width: 600px){.rec .vlabel{padding-right:1% !important}.rec .vlabel span{font-size:9px !important}.rec:hover .vinyl,.rec.out .vinyl,.rec:focus-visible .vinyl{transform:translateX(62%) rotate(360deg)}}
 .rule{transform:rotate(var(--r));transition:transform .25s ease, box-shadow .25s ease}
 .rule:hover{transform:rotate(0deg) translateY(-6px);box-shadow:10px 10px 0 #141414}
 @media (prefers-reduced-motion: reduce){.rule{transition:none}}
