@@ -430,13 +430,17 @@ function nnFit(){document.querySelectorAll('.passName').forEach(function(el){var
   var field=document.getElementById('artistField');
   var names=document.querySelectorAll('.passName');
   function save(v){ try{ localStorage.setItem('nnArtist', v); }catch(e){} }
+  var note=null;
+  if(input){ note=document.createElement('p'); note.id='heroBadNote'; note.setAttribute('role','status'); note.style.cssText='margin:8px 0 0;color:#FF8A8A;font-weight:800;font-size:14px;display:none'; note.textContent='That name isn’t allowed. Try another one.'; input.parentNode.appendChild(note); }
   function sync(v, from){
     var t=(v||'').trim();
-    names.forEach(function(el){ el.textContent=t?t:'Your name here'; });
+    var bad=!!(t && window.nnBad && window.nnBad(t));
+    names.forEach(function(el){ el.textContent=bad?'Pick another name':(t?t:'Your name here'); });
+    if(note) note.style.display=bad?'block':'none';
     nnFit();
     if(from!==input && input) input.value=v;
     if(from!==field && field) field.value=v;
-    save(t);
+    save(bad?'':t);
   }
   if(input) input.addEventListener('input',function(){ sync(input.value,input); });
   if(field) field.addEventListener('input',function(){ sync(field.value,field); });
@@ -467,6 +471,38 @@ function nnFit(){document.querySelectorAll('.passName').forEach(function(el){var
 })();
 </script>
 <script>
+// Next Note name filter. Blocks slurs and swear words on the passes, including simple disguises.
+(function(){
+  var W='fuck fucks fucked fucker fuckers fucking fuckin fuckwit fuckhead fuckface motherfucker motherfuckers motherfucking shit shits shite shitty shithead bullshit cunt cunts cunty twat twats wank wanker wankers wanking bollocks bollox bellend knob knobhead dickhead cock cocks cocksucker prick pricks pussy pussies bitch bitches bastard bastards slut sluts whore whores arse arsehole asshole assholes ass tit tits titties boobs porn porno cum jizz spunk rape rapist nigger niggers nigga niggas negro faggot faggots fag fags dyke dykes tranny trannies retard retards retarded spastic spaz spazz paki pakis chink chinks gook gooks kike kikes wog wogs coon coons spic spics wetback knacker knackers pikey pikeys gyppo gypo nazi nazis hitler heil kkk isis jihad paedo pedo pedophile paedophile wtf stfu milf dildo anal scrote minge gash';
+  var BAD={}; W.split(' ').forEach(function(w){ BAD[w]=1; });
+  var ROOTS=['fuck','motherf','nigger','nigga','faggot','cocksuck','paedo','pedophil'];
+  var LEET={'0':'o','1':'i','!':'i','|':'i','3':'e','4':'a','@':'a','5':'s','$':'s','7':'t','+':'t','8':'b','9':'g'};
+  function norm(s){ return String(s||'').toLowerCase().replace(/[0-9!|@$+]/g,function(c){ return LEET[c]||c; }); }
+  function hit(t){
+    if(!t) return false;
+    if(BAD[t]) return true;
+    var sfx=['s','es','ed','er','ers','ing','in','y','z'];
+    for(var i=0;i<sfx.length;i++){ var k=sfx[i]; if(t.length>k.length+2 && t.slice(-k.length)===k && BAD[t.slice(0,-k.length)]) return true; }
+    for(var j=0;j<ROOTS.length;j++){ if(t.indexOf(ROOTS[j])>-1) return true; }
+    return false;
+  }
+  window.nnBad=function(s){
+    var n=norm(s).replace(/(.)\1{2,}/g,'$1$1');
+    var toks=n.replace(/[^a-z*]+/g,' ').trim().split(' ');
+    var run='';
+    for(var i=0;i<toks.length;i++){
+      var t=toks[i];
+      if(t.indexOf('*')>-1){
+        var re=new RegExp('^'+t.replace(/\*+/g,'[a-z]{0,2}')+'$');
+        for(var w in BAD){ if(re.test(w)) return true; }
+      } else if(hit(t) || hit(t.replace(/(.)\1+/g,'$1'))) return true;
+      if(t.length===1){ run+=t; if(run.length>2 && (hit(run))) return true; } else run='';
+    }
+    var flat=n.replace(/[^a-z]/g,'');
+    return hit(flat) && flat.length<=10;
+  };
+})();
+
 (function () {
   var reduce = false;
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -728,8 +764,10 @@ function nnDrawFan(name, cb) {
   var i=document.getElementById("fanName"),o=document.querySelectorAll(".fanShow"),b=document.getElementById("fanDownload"),sh=document.getElementById("fanShare");
   if(!i)return;
   function nm(){return i.value.trim();}
-  function txt(){var n=nm();return (n?"I'm backing "+n+" in Next Note.":"I'm backing my favourite act in Next Note.")+" Play their song and help get them to the top five. #NextNoteComp nextnote.ie";}
-  function s(){var t=nm();o.forEach(function(e){e.textContent=t?t:"Your favourite act";});links();}
+  function txt(){var n=bad()?"":nm();return (n?"I'm backing "+n+" in Next Note.":"I'm backing my favourite act in Next Note.")+" Play their song and help get them to the top five. #NextNoteComp nextnote.ie";}
+  var bn=document.createElement("p");bn.setAttribute("role","status");bn.style.cssText="margin:8px 0 0;color:#FF8A8A;font-weight:800;font-size:14px;display:none";bn.textContent="That name isn't allowed. Try another one.";i.parentNode.appendChild(bn);
+  function bad(){var t=nm();return !!(t&&window.nnBad&&window.nnBad(t));}
+  function s(){var t=nm(),x=bad();o.forEach(function(e){e.textContent=x?"Pick another name":(t?t:"Your favourite act");});bn.style.display=x?"block":"none";[b,sh].forEach(function(el){if(el){el.disabled=x;el.style.opacity=x?.4:"";el.style.cursor=x?"not-allowed":"";}});links();}
   function links(){
     var e=encodeURIComponent(txt());
     var wa=document.getElementById("fanWA"),fb=document.getElementById("fanFB"),xx=document.getElementById("fanX");
@@ -738,7 +776,7 @@ function nnDrawFan(name, cb) {
     if(xx)xx.href="https://twitter.com/intent/tweet?text="+e;
   }
   i.addEventListener("input",s);links();
-  if(b)b.addEventListener("click",function(){nnDrawFan(i.value);});
+  if(b)b.addEventListener("click",function(){if(bad())return;nnDrawFan(i.value);});
   var cp=document.getElementById("fanCopy");
   if(cp)cp.addEventListener("click",function(){
     var t=txt();
@@ -750,6 +788,7 @@ function nnDrawFan(name, cb) {
   if(sh&&canFiles){
     sh.hidden=false;
     sh.addEventListener("click",function(){
+      if(bad())return;
       nnDrawFan(i.value,function(blob){
         var f=new File([blob],"next-note-fan-pass.png",{type:"image/png"});
         navigator.share({files:[f],text:txt()}).catch(function(){});
