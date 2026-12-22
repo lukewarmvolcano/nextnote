@@ -22,11 +22,11 @@ input:focus{outline:3px solid #B6FF2E;outline-offset:3px}
 @media (pointer: coarse), (max-width: 900px){#nnSwing{touch-action:pan-y;cursor:default}.seepass.on{display:inline-block}#swingPivot{scroll-margin-top:24px}}
 #nnSwing:active{cursor:grabbing}
 .rec{position:relative;aspect-ratio:1.4 / 1;cursor:pointer;outline:none}
-.rec .sleeve{position:absolute;left:0;top:0;width:71%;aspect-ratio:1;border-radius:0;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;z-index:2;box-shadow:10px 10px 0 rgba(0,0,0,.45);transition:transform .4s ease}
-.rec .vinyl{position:absolute;left:2%;top:2%;width:67%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#3A3734 0 1px,#141312 1px 3px);box-shadow:0 0 0 3px #4A4540,0 0 0 4px #141414,6px 8px 16px rgba(0,0,0,.7);transform:translateX(26%) rotate(0deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center}
-.rec .vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,rgba(255,255,255,0),rgba(255,255,255,.16) 10%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 50%,rgba(255,255,255,.12) 60%,rgba(255,255,255,0) 72%)}
-.rec .vlabel{position:relative;width:34%;aspect-ratio:1;border-radius:50%;display:flex;align-items:flex-start;justify-content:center;padding-top:16%;box-sizing:border-box}
-.rec .vlabel::after{content:"";position:absolute;left:50%;top:50%;width:9%;aspect-ratio:1;border-radius:50%;background:#141414;transform:translate(-50%,-50%)}
+.rec .sleeve{position:absolute;left:0;top:0;width:71%;aspect-ratio:1;border-radius:3px;padding:24px 24px 24px 38px;box-sizing:border-box;border-left:14px solid rgba(20,20,20,.22);background-clip:padding-box;display:flex;flex-direction:column;z-index:2;box-shadow:10px 10px 0 rgba(0,0,0,.45);transition:transform .4s ease}
+.rec .vinyl{position:absolute;left:2%;top:2%;width:67%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,#E9E9E6,#C9B6FF,#2EE6D6,#F4F4F0,#B6FF2E,#FFD9A8,#E9E9E6,#C9B6FF,#2EE6D6,#F4F4F0,#E9E9E6);box-shadow:0 0 0 2px #BDBDB8,6px 8px 16px rgba(0,0,0,.6);transform:translateX(26%) rotate(0deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center}
+.rec .vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,0) 0 2px,rgba(255,255,255,.12) 2px 3px),conic-gradient(from 30deg,rgba(255,255,255,0),rgba(255,255,255,.55) 8%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 50%,rgba(255,255,255,.45) 58%,rgba(255,255,255,0) 68%)}
+.rec .vlabel{position:relative;width:46%;aspect-ratio:1;border-radius:50%;display:flex;align-items:flex-start;justify-content:center;padding-top:9%;box-sizing:border-box;box-shadow:0 0 0 2px rgba(20,20,20,.15)}
+.rec .vlabel::after{content:"";position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;border-radius:50%;background:#141414;box-shadow:0 0 0 8px rgba(235,235,230,.75),0 0 0 9px rgba(20,20,20,.25);transform:translate(-50%,-50%)}
 .rec .vlabel span{font-family:'Saira Stencil One',sans-serif;font-size:11px;letter-spacing:1px;color:#141414}
 .rec:hover .vinyl,.rec.out .vinyl,.rec:focus-visible .vinyl{transform:translateX(52%) rotate(200deg)}
 .rec:hover .sleeve,.rec.out .sleeve{transform:translateX(-4px) rotate(-1.5deg)}
@@ -159,10 +159,12 @@ Wrap it in <a href="their website" target="_blank" rel="noopener"> if you want i
 </section>
 
 
-<section id="prize" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 80px">
+<section id="prize" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 72px">
+<p style="margin: 0 0 10px; font-weight: 800; font-size: 14px; letter-spacing: 2px; color: #2EE6D6">THE PRIZES</p>
+<h2 style="margin: 0 0 40px; font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: clamp(44px, 6vw, 84px); line-height: 1">What's up for grabs</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
 <div id="prizeCard" class="taped" style="flex: 3 1 520px; background: #141414; color: #FFFFFF; border: 3px solid #141414; border-radius: 2px; padding: clamp(32px, 4vw, 56px); border-color: #F2EEE6; box-shadow: 10px 10px 0 #B6FF2E; display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-weight: 800; font-size: 14px; letter-spacing: 2px">THE PRIZE</p>
+<p style="margin: 0; font-weight: 800; font-size: 14px; letter-spacing: 2px">THE WINNER GETS</p>
 <h2 style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: clamp(44px, 6vw, 84px); line-height: 1; color: #B6FF2E">A music video worth up to €5,000</h2>
 <p style="margin: 0; font-size: 20px">Made by Lukewarm Volcano and shot in Ireland. Crew, cameras, drone, edit and colour, all built around your song.</p>
 </div>
@@ -171,35 +173,28 @@ Wrap it in <a href="their website" target="_blank" rel="noopener"> if you want i
 <div class="taped" style="flex: 1; color: #141414; background: #FFFFFF; border: 3px solid #141414; border-radius: 2px; padding: 28px; transform: rotate(1.5deg)"><p style="margin: 0 0 6px; font-family: 'Saira Stencil One', sans-serif; font-size: 24px">Filming</p><p style="margin: 0">July and August 2027 in Ireland. You need to be free to film then.</p></div>
 </div>
 </div>
+
+<div style="margin-top: 64px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px">
+<h3 style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.05">And it’s not just the winner</h3>
+<p style="margin: 0; font-size: 16px; color: #BDB6AC">Hover over a CD, or tap it, to pull it out.</p>
+</div>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
+<div class="rec" tabindex="0">
+<div class="vinyl" aria-hidden="true"><div class="vlabel" style="background: #FFFFFF"><span>NEXT NOTE</span></div></div>
+<div class="sleeve" style="background: #FFFFFF; color: #141414"><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: 15px; letter-spacing: 2px; color: #141414">TRACK 02</p><div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 800; font-size: 13px; letter-spacing: 2px; color: #141414">EVERY ENTRY GETS</p><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: 24px; line-height: 1.1">Heard and seen</p><p style="margin: 0; font-size: 16px">Your song on the Next Note playlist, and your 30 second clip in the Next Note reel, cut by Lukewarm Volcano.</p></div></div>
+</div>
+<div class="rec" tabindex="0">
+<div class="vinyl" aria-hidden="true"><div class="vlabel" style="background: #2EE6D6"><span>NEXT NOTE</span></div></div>
+<div class="sleeve" style="background: #2EE6D6; color: #141414"><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: 15px; letter-spacing: 2px; color: #141414">TRACK 03</p><div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 800; font-size: 13px; letter-spacing: 2px; color: #141414">THE TOP FIVE GET</p><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: 24px; line-height: 1.1">Runner up prizes</p><p style="margin: 0; font-size: 16px">Gear and vouchers from [SHOP PARTNER].</p></div></div>
+</div>
+</div>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 80px">
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 88px">
 <div class="holo" style="border: 3px solid #141414; border-radius: 2px; padding: 14px; background-image: linear-gradient(120deg, #FFFFFF, #ECE7DC, #FFFFFF, #F4F0E8, #E6E1D6, #FFFFFF); background-size: 300% 300%; box-shadow: 10px 10px 0 #141414">
 <div style="width: 100%; aspect-ratio: 16 / 9; background: #141414; color: #FFFFFF; border-radius: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
 <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8l6 4-6 4z" fill="#FFFFFF"></path></svg>
 <p style="margin: 0; font-weight: 800">Promo video goes here</p>
-</div>
-</div>
-</section>
-
-<section style="background: #141414; color: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px">
-<p style="margin: 0 0 10px; font-weight: 800; font-size: 14px; letter-spacing: 2px; color: #2EE6D6">THE PRIZES</p>
-<h2 style="margin: 0 0 12px; font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: clamp(44px, 6vw, 84px); line-height: 1">What's up for grabs</h2>
-<p style="margin: 0 0 40px; font-size: 16px; color: #BDB6AC">Hover over a record, or tap it, to pull it out.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
-<div class="rec" tabindex="0">
-<div class="vinyl" aria-hidden="true"><div class="vlabel" style="background: #B6FF2E"><span>NEXT NOTE</span></div></div>
-<div class="sleeve" style="background: #B6FF2E; color: #141414"><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: 15px; letter-spacing: 2px; color: #141414">SIDE A</p><div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 800; font-size: 13px; letter-spacing: 2px; color: #141414">THE WINNER GETS</p><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: 24px; line-height: 1.1">A real music video</p><p style="margin: 0; font-size: 16px">Made by a production company, not on a phone. Up to €5,000 of crew, kit and edit.</p></div></div>
-</div>
-<div class="rec" tabindex="0">
-<div class="vinyl" aria-hidden="true"><div class="vlabel" style="background: #FFFFFF"><span>NEXT NOTE</span></div></div>
-<div class="sleeve" style="background: #FFFFFF; color: #141414"><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: 15px; letter-spacing: 2px; color: #141414">SIDE B</p><div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 800; font-size: 13px; letter-spacing: 2px; color: #141414">EVERY ENTRY GETS</p><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: 24px; line-height: 1.1">Heard and seen</p><p style="margin: 0; font-size: 16px">Your song on the Next Note playlist, and your 30 second clip in the Next Note reel, cut by Lukewarm Volcano.</p></div></div>
-</div>
-<div class="rec" tabindex="0">
-<div class="vinyl" aria-hidden="true"><div class="vlabel" style="background: #2EE6D6"><span>NEXT NOTE</span></div></div>
-<div class="sleeve" style="background: #2EE6D6; color: #141414"><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: 15px; letter-spacing: 2px; color: #141414">SIDE C</p><div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 800; font-size: 13px; letter-spacing: 2px; color: #141414">THE TOP FIVE GET</p><p style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-size: 24px; line-height: 1.1">Runner up prizes</p><p style="margin: 0; font-size: 16px">Gear and vouchers from [SHOP PARTNER].</p></div></div>
-</div>
 </div>
 </div>
 </section>
