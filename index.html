@@ -15,7 +15,7 @@ input:focus{outline:3px solid #B6FF2E;outline-offset:3px}
 @keyframes holo{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 .holo{animation:holo 5s ease-in-out infinite alternate}
 @media (prefers-reduced-motion: reduce){.holo{animation:none}}
-#nnLogo{cursor:pointer}
+
 #nnLogo:focus-visible,#nnMute:focus-visible,#fanDownload:focus-visible,#fanShare:focus-visible,#fanWA:focus-visible,#fanFB:focus-visible,#fanX:focus-visible,#fanCopy:focus-visible{outline:3px solid #B6FF2E;outline-offset:4px}
 #nnSwing{cursor:grab;touch-action:none;transform-origin:50% 0}
 .seepass{display:none;align-self:flex-start;background:#2EE6D6;color:#141414;font-weight:800;font-size:15px;padding:8px 12px;border-radius:2px;text-decoration:none}
@@ -96,11 +96,10 @@ form:has(#u18:checked) .parentBox{display:flex !important}
 <body>
 <div id="nnGrain" aria-hidden="true"></div>
 <div style="background: #121212; color: #F2EEE6; font-family: Outfit, system-ui, sans-serif; font-size: 18px; line-height: 1.55; overflow-x: clip">
-<button id="nnMute" type="button" aria-pressed="false" aria-label="Sound" style="position: fixed; right: 18px; bottom: 18px; z-index: 50; display: flex; align-items: center; gap: 8px; background: #141414; color: #FFFFFF; border: 3px solid #B6FF2E; border-radius: 2px; padding: 10px 16px; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 4px 4px 0 #B6FF2E"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#FFFFFF"></path><path class="waves" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"></path><path class="cross" d="M16 9l6 6M22 9l-6 6" style="opacity: 0"></path></svg><span class="lbl">Sound on</span></button>
 
 <div id="top">
 <header style="max-width: 1240px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
-<div id="nnLogo" role="button" tabindex="0" title="Tap to play the Next Note jingle" aria-label="Next Note. Tap to play the jingle" style="position: relative; display: inline-block; line-height: 1; padding: 4px 2px"><span class="nnLock" style="display:inline-flex;align-items:center;gap:12px;line-height:1;white-space:nowrap"><svg viewBox="20 20 820 710" width="40" height="35" aria-hidden="true" style="flex:none;"><g fill="#B6FF2E" stroke="#B6FF2E" stroke-width="18" stroke-linejoin="round"><circle cx="172" cy="590" r="112"/><path d="M222 150 Q222 118 254 118 L284 118 L284 590 L222 590 Z"/><path d="M226 150 Q226 112 266 112 Q294 112 310 136 L648 520 L648 532 Q648 570 612 570 Q590 570 578 552 Z"/><path d="M578 530 L578 96 Q578 52 618 52 C 672 58, 752 150, 748 250 C 746 290, 736 320, 722 346 Q716 356 712 346 C 726 300, 718 266, 692 246 C 678 236, 664 230, 652 229 L652 530 Q652 568 615 568 Q578 568 578 530 Z"/></g></svg><span style="position:relative;display:inline-block;font-family:'Permanent Marker',cursive;font-weight:400;font-size:32px;line-height:1;color:#F2EEE6;transform:rotate(-3deg);padding:2px 2px 4px">Next Note<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:-4px;bottom:-12px;width:calc(100% + 10px);height:16px"><path d="M3 10 C40 4, 90 14, 130 7 S185 6, 197 9" stroke="#B6FF2E" stroke-width="5" fill="none" stroke-linecap="round"></path></svg></span></span></div>
+<div id="nnLogo" aria-label="Next Note" style="position: relative; display: inline-block; line-height: 1; padding: 4px 2px"><span class="nnLock" style="display:inline-flex;align-items:center;gap:12px;line-height:1;white-space:nowrap"><svg viewBox="20 20 820 710" width="40" height="35" aria-hidden="true" style="flex:none;"><g fill="#B6FF2E" stroke="#B6FF2E" stroke-width="18" stroke-linejoin="round"><circle cx="172" cy="590" r="112"/><path d="M222 150 Q222 118 254 118 L284 118 L284 590 L222 590 Z"/><path d="M226 150 Q226 112 266 112 Q294 112 310 136 L648 520 L648 532 Q648 570 612 570 Q590 570 578 552 Z"/><path d="M578 530 L578 96 Q578 52 618 52 C 672 58, 752 150, 748 250 C 746 290, 736 320, 722 346 Q716 356 712 346 C 726 300, 718 266, 692 246 C 678 236, 664 230, 652 229 L652 530 Q652 568 615 568 Q578 568 578 530 Z"/></g></svg><span style="position:relative;display:inline-block;font-family:'Permanent Marker',cursive;font-weight:400;font-size:32px;line-height:1;color:#F2EEE6;transform:rotate(-3deg);padding:2px 2px 4px">Next Note<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:-4px;bottom:-12px;width:calc(100% + 10px);height:16px"><path d="M3 10 C40 4, 90 14, 130 7 S185 6, 197 9" stroke="#B6FF2E" stroke-width="5" fill="none" stroke-linecap="round"></path></svg></span></span></div>
 <nav style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-family: 'Saira Stencil One', sans-serif; font-size: 18px; letter-spacing: 1px; text-transform: uppercase">
 <a href="#how" style="color: #F2EEE6; text-decoration: none">How it works</a>
 <a href="#prize" style="color: #F2EEE6; text-decoration: none">Prize</a>
@@ -138,7 +137,6 @@ form:has(#u18:checked) .parentBox{display:flex !important}
 <div style="margin: 0 -22px -22px; background: #141414; color: #F2EEE6; padding: 10px 22px 12px"><p style="margin: 0; color: #B6FF2E; font-weight: 800; font-size: 10px; letter-spacing: 3px">SUPPORTED BY</p><p style="margin: 3px 0 0; font-weight: 800; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">[HEADLINE SPONSOR] · [RADIO PARTNER] · [MUSIC PARTNER]</p></div>
 </div>
 </div>
-<p id="swingHint" style="margin: 30px 0 0; font-weight: 800; font-size: 14px; letter-spacing: 2px; color: #6B665E; font-family: 'Special Elite', monospace; font-weight: 400">DRAG THE PASS</p>
 </div>
 </section>
 </div>
@@ -474,8 +472,7 @@ function nnFit(){document.querySelectorAll('.passName').forEach(function(el){var
 (function () {
   var reduce = false;
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  var muted = false;
-  try { muted = localStorage.getItem('nnMute') === '1'; } catch (e) {}
+  var muted = true; // sound removed
   var ctx = null;
   function ac() {
     if (!ctx) {
@@ -536,8 +533,6 @@ function nnFit(){document.querySelectorAll('.passName').forEach(function(el){var
   // Playable logo and jingle button
   var logo = document.getElementById('nnLogo');
   if (logo) {
-    logo.addEventListener('click', jingle);
-    logo.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jingle(); } });
   }
 
   // Record sleeves: tap pulls the record out on touch screens
