@@ -2651,7 +2651,7 @@ function nnDrawPass(name, entry, done, cb, opts) {
   var name=(q||stored).trim().slice(0,24);
   if(!/^[A-Za-z0-9]{5,12}$/.test(entry)){
     var hero=document.querySelector('.gHero');
-    if(hero) hero.innerHTML='<div style="max-width:640px;margin:0 auto;padding:72px 0 96px;text-align:center;display:flex;flex-direction:column;gap:20px;align-items:center"><p style="margin:0;font-family:Saira Stencil One,sans-serif;font-size:clamp(40px,6vw,72px);line-height:1;color:#F2EEE6">We couldn&rsquo;t find that entry</p><p style="margin:0;font-size:20px;color:#D6D3CC">Passes are made when you enter. If you&rsquo;ve already entered, open the link from right after you paid, or email info@nextnote.ie and we&rsquo;ll sort it.</p><a href="index.html#enter" style="background:#B6FF2E;color:#141414;text-decoration:none;border:3px solid #141414;padding:16px 28px;font-weight:800;font-size:18px">Enter now</a></div>';
+    if(hero) hero.innerHTML='<div style="max-width:640px;margin:56px auto 88px;padding:44px 36px;background:rgba(20,20,20,.84);border:3px solid #F2EEE6;box-shadow:10px 10px 0 #B6FF2E;text-align:center;display:flex;flex-direction:column;gap:20px;align-items:center"><p style="margin:0;font-family:Saira Stencil One,sans-serif;font-size:clamp(40px,6vw,72px);line-height:1;color:#F2EEE6">We couldn&rsquo;t find that entry</p><p style="margin:0;font-size:20px;color:#D6D3CC">Passes are made when you enter. If you&rsquo;ve already entered, open the link from right after you paid, or email info@nextnote.ie and we&rsquo;ll sort it.</p><a href="index.html#enter" style="background:#B6FF2E;color:#141414;text-decoration:none;border:3px solid #141414;padding:16px 28px;font-weight:800;font-size:18px">Enter now</a></div>';
     var cs0=document.getElementById('consentStrip'); if(cs0) cs0.hidden=true;
     var te0=document.getElementById('topEntry'); if(te0&&te0.parentNode) te0.parentNode.style.display='none';
     var sv0=document.getElementById('saveLink'); if(sv0) sv0.style.display='none';
@@ -2662,10 +2662,15 @@ function nnDrawPass(name, entry, done, cb, opts) {
   var badName=!!(name && window.nnBad && window.nnBad(name));
   if(badName){
     name='';
-    ['downloadPass','downloadStory','passShare'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display='none'; });
-    var o5=document.querySelector('.o5'); if(o5){ var n=document.createElement('p'); n.style.cssText='margin:0;width:100%;color:#FF8A8A;font-weight:800'; n.textContent='We can’t make a pass with that act name. Email info@nextnote.ie and we’ll fix it for you.'; o5.insertBefore(n,o5.firstChild); }
+    var hero2=document.querySelector('.gHero');
+    if(hero2) hero2.innerHTML='<div style="max-width:680px;margin:56px auto 88px;padding:44px 36px;background:rgba(20,20,20,.84);border:3px solid #F2EEE6;box-shadow:10px 10px 0 #B6FF2E;text-align:center;display:flex;flex-direction:column;gap:20px;align-items:center"><p style="margin:0;align-self:center;background:#2EE6D6;color:#141414;padding:6px 12px;font-weight:800;font-size:14px">Payment received</p><p style="margin:0;font-family:Saira Stencil One,sans-serif;font-size:clamp(40px,6vw,72px);line-height:1;color:#F2EEE6">One more thing</p><p style="margin:0;font-size:20px;color:#D6D3CC">We can&rsquo;t use that act name on Next Note. Email us a different name and your entry number'+(entry?' (<b style="color:#B6FF2E">'+entry+'</b>)':'')+', and we&rsquo;ll send you your pass. If you&rsquo;d rather not change it, we&rsquo;ll refund your entry.</p><a id="badMail" href="#" style="background:#B6FF2E;color:#141414;text-decoration:none;border:3px solid #141414;padding:16px 28px;font-weight:800;font-size:18px">Email info@nextnote.ie</a></div>';
+    var bm=document.getElementById('badMail'); if(bm) bm.href='mailto:info@nextnote.ie?subject='+encodeURIComponent('New act name for entry '+(entry||''))+'&body='+encodeURIComponent('Hi, my entry number is '+(entry||'')+'. The act name I want to use is: ');
+    var te1=document.getElementById('topEntry'); if(te1&&te1.parentNode) te1.parentNode.textContent='✓ PAYMENT RECEIVED. ENTRY NO. '+(entry||'')+'. WE NEED A DIFFERENT ACT NAME.';
+    var cs1=document.getElementById('consentStrip'); if(cs1) cs1.hidden=true;
+    [].slice.call(document.querySelectorAll('section')).forEach(function(x){ if(hero2 && !x.contains(hero2) && x!==hero2) x.style.display='none'; });
+    [].slice.call(document.querySelectorAll('nav span')).forEach(function(x){ if(/Entered/.test(x.textContent)) x.style.display='none'; });
     try{ localStorage.removeItem('nnArtist'); }catch(e){}
-    var h1=document.querySelector('h1'); if(h1) h1.innerHTML='You’re in.';
+    return;
   }
   var song=p?(p.get('song')||''):''; if(!/^https:\/\//i.test(song)) song='';
   if(song){
