@@ -71,6 +71,7 @@ a{text-decoration-thickness:2px}
 <style>@media (max-width: 900px){ .gHero{ flex-direction: column; align-items: stretch !important; gap: 24px !important; padding-top: 16px !important } .gLeft{ display: contents !important } .o1{order:1} .o2{order:2} .o4{order:3; font-size: 17px !important} .gPass{order:4; margin: 8px 0 4px} .o5{order:5} .o5{display:grid !important; grid-template-columns:1fr 1fr; gap:10px !important} .o5>*{box-sizing:border-box; width:100%; padding:14px 8px !important; font-size:15px !important; text-align:center; display:flex; align-items:center; justify-content:center} .o5>[hidden]{display:none} .sharelab{flex-basis:100%; text-align:center; margin:0 0 2px !important} }</style>
 <div id="top">
 <div style="background: #B6FF2E; color: #141414; font-weight: 800; font-size: 15px; letter-spacing: 1px; text-align: center; padding: 12px 16px">✓ PAYMENT RECEIVED. YOU'RE OFFICIALLY IN NEXT NOTE 2027.<span id="topEntry"></span></div>
+<div id="consentStrip" hidden style="background: #2EE6D6; color: #141414; border-bottom: 3px solid #141414; padding: 18px 16px"><div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between"><div style="flex: 1 1 380px"><p style="margin: 0 0 4px; font-family: 'Saira Stencil One', sans-serif; font-size: 26px; line-height: 1.05; text-transform: uppercase">One more step: get a parent to say yes</p><p style="margin: 0; font-size: 16px">You're 16 or 17, so a parent or guardian needs to OK your entry. It takes them two minutes. Until they do, your entry is on hold. We'll email them too.</p></div><div style="display: flex; flex-wrap: wrap; gap: 10px"><a id="consentWA" href="#" target="_blank" rel="noopener" style="background: #141414; color: #F2EEE6; text-decoration: none; padding: 12px 18px; border-radius: 2px; font-weight: 800">Send on WhatsApp</a><a id="consentMail" href="#" style="background: #FFFFFF; color: #141414; border: 2px solid #141414; text-decoration: none; padding: 10px 18px; border-radius: 2px; font-weight: 800">Send by email</a><button type="button" id="consentCopy" style="background: transparent; color: #141414; border: 2px solid #141414; padding: 10px 18px; border-radius: 2px; font-weight: 800; font-family: inherit; font-size: inherit; cursor: pointer">Copy link</button></div></div></div>
 <header style="max-width: 1240px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
 <div style="position: relative; align-self: flex-start; font-family: 'Permanent Marker', cursive; font-size: 40px; line-height: 1; transform: rotate(-3deg); padding: 4px 2px; margin-bottom: 10px">Next Note<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:-4px;bottom:-12px;width:calc(100% + 10px);height:16px"><path d="M3 10 C40 4, 90 14, 130 7 S185 6, 197 9" stroke="#B6FF2E" stroke-width="5" fill="none" stroke-linecap="round"></path></svg></div>
 <nav style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-family: 'Saira Stencil One', sans-serif; font-size: 18px; letter-spacing: 1px; text-transform: uppercase">
@@ -2600,6 +2601,20 @@ function nnDrawPass(name, entry, done, cb, opts) {
   var opts={song:song};
   names.forEach(function(el){ el.textContent=name?name:'Your name here'; });
   nnFit(); window.addEventListener('resize',nnFit); if(document.fonts)document.fonts.ready.then(nnFit); window.addEventListener('load',function(){setTimeout(nnFit,50);});
+  (function(){
+    var q=new URLSearchParams(location.search), age=(q.get('age')||'').toLowerCase();
+    if(!(age==='u18'||/16|17/.test(age))) return;
+    var box=document.getElementById('consentStrip'); if(!box) return; box.hidden=false;
+    var te=document.getElementById('topEntry'); if(te&&te.parentNode) te.parentNode.textContent='✓ PAYMENT RECEIVED. ENTRY NO. '+(entry||'')+'. NEARLY THERE: YOUR PARENT OR GUARDIAN NEEDS TO SAY YES.';
+    var who=(q.get('who')||'').slice(0,60);
+    var base=location.href.split('?')[0].replace(/pass\.html$/,'')+'consent.html';
+    var link=base+'?entry='+encodeURIComponent(entry||'')+'&act='+encodeURIComponent(name||'')+'&name='+encodeURIComponent(who);
+    var msg="Hi, I've entered Next Note 2027, a music competition for emerging artists in Ireland. Because I'm under 18, I need you to OK my entry. It takes two minutes: "+link;
+    document.getElementById('consentWA').href='https://wa.me/?text='+encodeURIComponent(msg);
+    document.getElementById('consentMail').href='mailto:?subject='+encodeURIComponent('Can you OK my Next Note entry?')+'&body='+encodeURIComponent(msg);
+    var cb=document.getElementById('consentCopy');
+    cb.addEventListener('click',function(){ function ok(){ cb.textContent='Copied'; setTimeout(function(){cb.textContent='Copy link';},1800); } if(navigator.clipboard) navigator.clipboard.writeText(link).then(ok,ok); else ok(); });
+  })();
   if(entry){ document.getElementById('entryNo').textContent=entry; var te=document.getElementById('topEntry'); if(te) te.textContent=' ENTRY NO. '+entry+'.'; } else { document.getElementById('entryLine').style.display='none'; }
   document.getElementById('downloadPass').addEventListener('click',function(){ nnDrawPass(name, entry, null, null, opts); });
   var ds=document.getElementById('downloadStory'); if(ds) ds.addEventListener('click',function(){ nnDrawPass(name, entry, null, null, {song:song,story:true}); });

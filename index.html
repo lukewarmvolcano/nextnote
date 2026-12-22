@@ -436,7 +436,10 @@ function nnFit(){document.querySelectorAll('.passName').forEach(function(el){var
     if(!d||d.event!=='Tally.FormSubmitted') return;
     var p=d.payload||{}, f=p.fields||[];
     var name=val(f,'artist or band name'), song=val(f,'link to your song'), entry=(p.id||p.submissionId||'').toString().slice(-6).toUpperCase();
+    var who=val(f,'your name'), ageTxt='';
+    for (var i=0;i<f.length;i++){ var t=(f[i].title||f[i].label||'').trim().toLowerCase(); if(t.indexOf('your age')===0){ var a=f[i].answer||{}; var v=(a.value!==undefined?a.value:f[i].value); if(Array.isArray(v)) v=v[0]; ageTxt=String(v==null?'':v); var ops=f[i].options||[]; for(var k=0;k<ops.length;k++){ if(ops[k].id===ageTxt) ageTxt=ops[k].text||ageTxt; } } }
     var u='pass.html?name='+encodeURIComponent(name)+'&entry='+encodeURIComponent(entry)+'&song='+encodeURIComponent(song);
+    if(/16|17/.test(ageTxt)) u+='&age=u18&who='+encodeURIComponent(who);
     setTimeout(function(){ window.location.href=u; },400);
   });
 })();
