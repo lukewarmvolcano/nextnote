@@ -212,13 +212,37 @@ Wrap it in <a href="their website" target="_blank" rel="noopener"> if you want i
 <h2 style="margin: 0; font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: clamp(40px, 5vw, 66px); line-height: 1.05">Get a heads up when entries open</h2>
 <p style="margin: 0; max-width: 520px">Leave your email and we'll send you two emails: one when entries open, and one a week before they close. That's it.</p>
 </div>
-<form class="taped" style="flex: 1 1 440px; background: #FFFFFF; color: #141414; border: 3px solid #141414; border-radius: 2px; padding: 26px; box-shadow: 8px 8px 0 #141414; display: flex; flex-direction: column; gap: 14px">
+<form id="remindForm" novalidate class="taped" style="flex: 1 1 440px; background: #FFFFFF; color: #141414; border: 3px solid #141414; border-radius: 2px; padding: 26px; box-shadow: 8px 8px 0 #141414; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
-<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 15px">Your email<input type="email" autocomplete="email" style="background: #FFFFFF; border: 3px solid #141414; border-radius: 2px; padding: 14px 16px; color: #141414"></label>
-<button type="button" style="background: #141414; color: #FFFFFF; border: 3px solid #141414; border-radius: 2px; padding: 15px 26px; font: inherit; font-weight: 800; cursor: pointer">Remind me</button>
+<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 15px">Your email<input id="remindEmail" type="email" name="EMAIL" required autocomplete="email" placeholder="you@example.com" style="background: #FFFFFF; border: 3px solid #141414; border-radius: 2px; padding: 14px 16px; color: #141414"></label>
+<button id="remindBtn" type="submit" style="background: #141414; color: #FFFFFF; border: 3px solid #141414; border-radius: 2px; padding: 15px 26px; font: inherit; font-weight: 800; cursor: pointer">Remind me</button>
 </div>
+<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
+<input type="hidden" name="locale" value="en">
+<p id="remindMsg" role="status" aria-live="polite" style="display: none; margin: 0; padding: 12px 14px; border: 3px solid #141414; border-radius: 2px; font-weight: 800"></p>
 <p style="margin: 0; font-size: 14px">We only use your email for Next Note reminders and never share it. Unsubscribe any time. <a href="privacy.html" style="color: #141414; font-weight: 800">Privacy policy</a></p>
 </form>
+<script>
+(function(){
+var f=document.getElementById('remindForm');if(!f)return;
+var URL='https://ee14c84e.sibforms.com/serve/MUIFAFP5zm_NNWSVP3Eh7HoiwlRpinqzCRW0B7D4xZMuRuT1L19DioCDaOlTbgoX6XXAqNLmeQgM8u1QPiWVVaZU-8_9pnyvKAu63rQyBQGUb-FqkGY6cVKaagSxv9g3pF_JTDMv-xDxeAeHPmgYIHs1w2ZECDpjH0-9rocaSRFjlZmVesUCiefccJA9rLDtxMSCeXN-j5tGi9PIyA==';
+var em=document.getElementById('remindEmail'),btn=document.getElementById('remindBtn'),msg=document.getElementById('remindMsg');
+function show(t,ok){msg.textContent=t;msg.style.display='block';msg.style.background=ok?'#B6FF2E':'#FFE3E3';}
+function done(){show('You\'re on the list. We\'ll email you when entries open on 1 March 2027.',true);em.value='';btn.textContent='On the list \u2713';btn.disabled=true;}
+f.addEventListener('submit',function(e){
+e.preventDefault();
+var v=(em.value||'').trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){show('That email doesn\'t look right. Check it and try again.',false);em.focus();return;}
+btn.disabled=true;btn.textContent='Adding you...';
+var fd=new FormData(f);fd.set('EMAIL',v);
+fetch(URL+'?isAjax=1',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
+if(j&&j.success)done();else{btn.disabled=false;btn.textContent='Remind me';show('That didn\'t work. Check your email and try again.',false);}
+}).catch(function(){
+fetch(URL,{method:'POST',body:fd,mode:'no-cors'}).then(done).catch(function(){btn.disabled=false;btn.textContent='Remind me';show('Something went wrong. Try again in a minute.',false);});
+});
+});
+})();
+</script>
 </div>
 </section>
 
