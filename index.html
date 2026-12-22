@@ -228,7 +228,7 @@ var f=document.getElementById('remindForm');if(!f)return;
 var URL='https://ee14c84e.sibforms.com/serve/MUIFAFP5zm_NNWSVP3Eh7HoiwlRpinqzCRW0B7D4xZMuRuT1L19DioCDaOlTbgoX6XXAqNLmeQgM8u1QPiWVVaZU-8_9pnyvKAu63rQyBQGUb-FqkGY6cVKaagSxv9g3pF_JTDMv-xDxeAeHPmgYIHs1w2ZECDpjH0-9rocaSRFjlZmVesUCiefccJA9rLDtxMSCeXN-j5tGi9PIyA==';
 var em=document.getElementById('remindEmail'),btn=document.getElementById('remindBtn'),msg=document.getElementById('remindMsg');
 function show(t,ok){msg.textContent=t;msg.style.display='block';msg.style.background=ok?'#B6FF2E':'#FFE3E3';}
-function done(){show('You\'re on the list. We\'ll email you when entries open on 1 March 2027.',true);em.value='';btn.textContent='On the list \u2713';btn.disabled=true;}
+function done(){show('Nice one, you\'re on the list. We\'ll email you on 1 March when entries open, and again a week before they close.',true);em.value='';btn.textContent='On the list \u2713';btn.disabled=true;}
 f.addEventListener('submit',function(e){
 e.preventDefault();
 var v=(em.value||'').trim();
