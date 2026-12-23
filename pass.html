@@ -91,8 +91,10 @@ a{text-decoration-thickness:2px}
 <div class="o5" style="display: flex; flex-wrap: wrap; gap: 12px">
 <button type="button" id="passShare" hidden style="background: #2EE6D6; color: #141414; border: 3px solid #141414; border-radius: 2px; padding: 18px 28px; font: inherit; font-weight: 800; font-size: 18px; cursor: pointer">Share my pass</button><button type="button" id="downloadPass" style="background: #B6FF2E; color: #141414; border: 3px solid #141414; border-radius: 2px; padding: 18px 28px; font: inherit; font-weight: 800; font-size: 18px; cursor: pointer">Download my pass</button>
 <button type="button" id="downloadStory" style="background: transparent; color: #F2EEE6; border: 3px solid #F2EEE6; border-radius: 2px; padding: 18px 24px; font: inherit; font-weight: 800; font-size: 18px; cursor: pointer">Download for stories</button>
+<button type="button" id="downloadQR" hidden style="background: transparent; color: #F2EEE6; border: 3px solid #F2EEE6; border-radius: 2px; padding: 18px 24px; font: inherit; font-weight: 800; font-size: 18px; cursor: pointer">Download my QR code</button>
 <a href="index.html" style="background: #FFFFFF; color: #141414; text-decoration: none; border: 3px solid #141414; border-radius: 2px; padding: 16px 26px; font-weight: 800; font-size: 18px">Back to Next Note</a>
 </div>
+<div id="packBox" class="o5" style="max-width: 560px; background: #B6FF2E; color: #141414; border: 3px solid #141414; border-radius: 2px; box-shadow: 8px 8px 0 #2EE6D6; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between"><div style="flex: 1 1 260px"><p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 14px; letter-spacing: 1.5px">FOR ENTRANTS ONLY</p><p style="margin: 4px 0 0; font-weight: 800; font-size: 17px; line-height: 1.35">Your welcome pack: the insider booklet, plus posts, stories, stickers and logos ready to use.</p></div><a href="entrants-2027/" style="flex: none; background: #141414; color: #B6FF2E; text-decoration: none; border: 3px solid #141414; border-radius: 2px; padding: 14px 20px; font-family: 'Saira Stencil One', sans-serif; font-size: 18px; letter-spacing: 1px">GET MY PACK</a></div>
 </div>
 <div class="gPass" style="flex: 2 1 340px; display: flex; flex-direction: column; align-items: center">
 <p style="margin: 0 0 14px; background: #141414; color: #B6FF2E; border: 2px solid #B6FF2E; padding: 6px 14px; font-family: 'Special Elite', monospace; font-size: 15px; letter-spacing: 2px; transform: rotate(-2deg)">THIS PASS IS YOURS</p>
@@ -2508,7 +2510,7 @@ function nnDrawPass(name, entry, done, cb, opts) {
     var n = q.getModuleCount(), quiet = 2, cell = size / (n + quiet * 2);
     x.fillStyle = '#FFFFFF'; x.fillRect(px, py, size, size);
     x.fillStyle = INK;
-    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(px + (k + quiet) * cell, py + (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
+    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) { var x0 = Math.round(px + (k + quiet) * cell), y0 = Math.round(py + (r + quiet) * cell); x.fillRect(x0, y0, Math.round(px + (k + quiet + 1) * cell) - x0, Math.round(py + (r + quiet + 1) * cell) - y0); }
   }
   function stamp(sx, sy) {
     var sc = document.createElement('canvas'); sc.width = 460; sc.height = 220;
@@ -2612,7 +2614,28 @@ function nnDrawPass(name, entry, done, cb, opts) {
     x.restore();
     return { left: sx, right: tx + tw };
   }
+  function drawQR() {
+    x.fillStyle = CREAM; x.fillRect(0, 0, W, H);
+    nnLockup(W / 2, 130, 60, INK, INK, LIME);
+    x.fillStyle = INK; x.textAlign = 'center';
+    x.font = "104px 'Saira Stencil One', 'Arial Black', sans-serif"; x.fillText('SCAN TO PLAY', W / 2, 320);
+    var qs = 700, qx = (W - qs) / 2, qy = 370;
+    x.fillStyle = LIME; x.fillRect(qx + 20, qy + 20, qs, qs);
+    qr(qx, qy, qs); x.lineWidth = 10; x.strokeStyle = INK; x.strokeRect(qx, qy, qs, qs);
+    x.fillStyle = INK; x.textAlign = 'center';
+    var n = (name || '').trim();
+    if (n) { fit(n, "SIZEpx 'Permanent Marker', cursive", 86, W - 140, 40); x.fillText(n, W / 2, 1190); }
+    x.font = "800 34px Outfit, Arial, sans-serif"; x.fillText('#NextNoteComp   nextnote.ie', W / 2, 1275);
+    c.toBlob(function (b) {
+      if (cb) { cb(b); return; }
+      var u = URL.createObjectURL(b), a = document.createElement('a');
+      a.href = u; a.download = 'next-note-qr-code.png'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+      if (done) done();
+    }, 'image/png');
+  }
   function draw() {
+    if (opts.qr) { drawQR(); return; }
     x.fillStyle = CREAM; x.fillRect(0, 0, W, H);
     var top = story ? 190 : 110, cym = story ? 1010 : 790;
     nnLockup(W / 2, top, 60, INK, INK, LIME);
@@ -2653,7 +2676,7 @@ function nnDrawPass(name, entry, done, cb, opts) {
     if(hero) hero.innerHTML='<div style="max-width:640px;margin:56px auto 88px;padding:44px 36px;background:rgba(20,20,20,.84);border:3px solid #F2EEE6;box-shadow:10px 10px 0 #B6FF2E;text-align:center;display:flex;flex-direction:column;gap:20px;align-items:center"><p style="margin:0;font-family:Saira Stencil One,sans-serif;font-size:clamp(40px,6vw,72px);line-height:1;color:#F2EEE6">We couldn&rsquo;t find that entry</p><p style="margin:0;font-size:20px;color:#D6D3CC">Passes are made when you enter. If you&rsquo;ve already entered, open the link from right after you paid, or email info@nextnote.ie and we&rsquo;ll sort it.</p><a href="index.html#enter" style="background:#B6FF2E;color:#141414;text-decoration:none;border:3px solid #141414;padding:16px 28px;font-weight:800;font-size:18px">Enter now</a></div>';
     var cs0=document.getElementById('consentStrip'); if(cs0) cs0.hidden=true;
     var te0=document.getElementById('topEntry'); if(te0&&te0.parentNode) te0.parentNode.style.display='none';
-    var sv0=document.getElementById('saveLink'); if(sv0) sv0.style.display='none';
+    var sv0=document.getElementById('saveLink'); if(sv0) sv0.style.display='none'; var pk0=document.getElementById('packBox'); if(pk0) pk0.style.display='none';
     [].slice.call(document.querySelectorAll('section')).forEach(function(x){ if(hero && !x.contains(hero) && x!==hero) x.style.display='none'; });
     [].slice.call(document.querySelectorAll('nav span')).forEach(function(x){ if(/Entered/.test(x.textContent)){ var l=document.createElement('a'); l.href='index.html#enter'; l.textContent='Enter now'; l.style.cssText=x.style.cssText+';text-decoration:none'; x.parentNode.replaceChild(l,x); } });
     return;
@@ -2669,7 +2692,7 @@ function nnDrawPass(name, entry, done, cb, opts) {
     [].slice.call(document.querySelectorAll('section')).forEach(function(x){ if(hero2 && !x.contains(hero2) && x!==hero2) x.style.display='none'; });
     [].slice.call(document.querySelectorAll('nav span')).forEach(function(x){ if(/Entered/.test(x.textContent)) x.style.display='none'; });
     try{ localStorage.removeItem('nnArtist'); }catch(e){}
-    return;
+    var pk1=document.getElementById('packBox'); if(pk1) pk1.style.display='none'; return;
   }
   var song=p?(p.get('song')||''):''; if(!/^https:\/\//i.test(song)) song='';
   if(song){
@@ -2696,6 +2719,7 @@ function nnDrawPass(name, entry, done, cb, opts) {
   if(entry){ document.getElementById('entryNo').textContent=entry; var te=document.getElementById('topEntry'); if(te) te.textContent=' ENTRY NO. '+entry+'.'; } else { document.getElementById('entryLine').style.display='none'; }
   document.getElementById('downloadPass').addEventListener('click',function(){ nnDrawPass(name, entry, null, null, opts); });
   var ds=document.getElementById('downloadStory'); if(ds) ds.addEventListener('click',function(){ nnDrawPass(name, entry, null, null, {song:song,story:true}); });
+  var dq=document.getElementById('downloadQR'); if(dq&&song){ dq.hidden=false; dq.addEventListener('click',function(){ nnDrawPass(name, entry, null, null, {song:song,qr:true}); }); }
   var txt=(name?name:'We')+(name?' is':' are')+" in Next Note. Play the song and help get it to the top five. #NextNoteComp nextnote.ie";
   var e=encodeURIComponent(txt);
   var wa=document.getElementById('passWA'),fb=document.getElementById('passFB'),xx=document.getElementById('passX'),cp=document.getElementById('passCopy'),sh=document.getElementById('passShare');
