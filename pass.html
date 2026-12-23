@@ -2680,7 +2680,7 @@ function nnDrawPass(name, entry, done, cb, opts) {
   names.forEach(function(el){ el.textContent=name?name:'Your name here'; });
   nnFit(); window.addEventListener('resize',nnFit); if(document.fonts)document.fonts.ready.then(nnFit); window.addEventListener('load',function(){setTimeout(nnFit,50);});
   (function(){
-    var q=new URLSearchParams(location.search), age=(q.get('age')||'').toLowerCase();
+    var q=new URLSearchParams(location.search), age=(q.get('age')||q.get('yourage')||'').toLowerCase();
     if(!(age==='u18'||/16|17/.test(age))) return;
     var box=document.getElementById('consentStrip'); if(!box) return; box.hidden=false;
     var te=document.getElementById('topEntry'); if(te&&te.parentNode) te.parentNode.textContent='✓ PAYMENT RECEIVED. ENTRY NO. '+(entry||'')+'. NEARLY THERE: YOUR PARENT OR GUARDIAN NEEDS TO SAY YES.';
