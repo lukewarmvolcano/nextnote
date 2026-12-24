@@ -77,8 +77,11 @@ footer{max-width:1100px;margin:40px auto 0;padding:24px;font-size:14px;color:#BD
 .inv{margin-top:8px}
 .invtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:start}
 .step{font-family:'Special Elite',monospace;font-size:14px;letter-spacing:1.5px;color:#2EE6D6;margin:0 0 10px}
-.brand{width:100%;background:#F2EEE6;color:#141414;border:3px solid #141414;box-shadow:6px 6px 0 #2EE6D6;padding:14px 16px;font-family:'Saira Stencil One',sans-serif;font-size:22px;outline:none}
-.brand:focus{box-shadow:6px 6px 0 #B6FF2E}
+.brandwrap{position:relative;margin-right:8px}
+.brand{display:block;width:100%;background:#F2EEE6;color:#141414;border:3px solid #141414;box-shadow:8px 8px 0 #2EE6D6;padding:18px 20px 16px;font-family:'Permanent Marker',cursive;font-size:clamp(30px,3vw,40px);line-height:1.1;text-align:center;outline:none;transform:rotate(-1deg);transition:box-shadow .15s,transform .15s}
+.brand::placeholder{color:#141414;opacity:.3}
+.brand:focus{box-shadow:8px 8px 0 #B6FF2E;transform:rotate(0)}
+.brandhint{margin:12px 0 0;text-align:center;font-family:'Special Elite',monospace;font-size:13px;letter-spacing:1px;opacity:.7}
 .tiers{display:grid;gap:12px;margin-top:26px}
 .tier{text-align:left;background:transparent;color:#F2EEE6;border:3px solid rgba(242,238,230,.4);padding:16px 18px;cursor:pointer;font:inherit;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;transition:border-color .15s,background .15s,transform .15s}
 .tier:hover{border-color:#F2EEE6;transform:translateX(4px)}
@@ -158,7 +161,7 @@ footer{max-width:1100px;margin:40px auto 0;padding:24px;font-size:14px;color:#BD
  <div class="invtop">
   <div>
    <p class="step">STEP 1 · TYPE YOUR NAME</p>
-   <input class="brand" id="brandIn" maxlength="26" placeholder="Your brand" aria-label="Your company or brand name" autocomplete="organization">
+   <div class="brandwrap"><input class="brand" id="brandIn" maxlength="26" placeholder="Your brand" aria-label="Your company or brand name" autocomplete="organization"></div><p class="brandhint">WATCH IT APPEAR ON EVERYTHING</p>
    <p class="step" style="margin-top:28px">STEP 2 · PICK A LEVEL</p>
    <div class="tiers" role="group" aria-label="Partnership level">
     <button type="button" class="tier" data-t="h" aria-pressed="true"><span class="dot"></span><b>HEADLINE PARTNER</b><small>One only. Your name on the whole thing.</small></button>
