@@ -5,5 +5,6 @@ Disallow: /ga/preview-2027.html
 Disallow: /entrants-2027/
 Disallow: /pass.html
 Disallow: /consent.html
+Disallow: /acts/
 
 Sitemap: https://nextnote.ie/sitemap.xml
