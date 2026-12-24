@@ -71,8 +71,153 @@ footer{max-width:1100px;margin:40px auto 0;padding:24px;font-size:14px;color:#BD
 <ul class="reach"><li><b>Young musicians.</b> Acts aged 16 and over from every county, with their own fans, schools and local scenes behind them.</li><li><b>Their fans.</b> Every entrant gets an All Access pass and a fan pass to share, so every entry sends their own audience to Next Note and its partners.</li><li><b>Families and communities.</b> Parents, friends and home towns follow their act all the way to the live final.</li><li><b>Local and national media.</b> A national competition run from Clare, with a live final and a finished music video at the end, gives the press a story from March to the video premiere.</li></ul>
 
 <h2 id="levels">How to get involved</h2>
-<div class="lvs"><div class="lv hl"><p class="ln">HEADLINE PARTNER</p><p class="ls">One only</p><ul><li>Your name on the competition: Next Note presented by you</li><li>Top billing on the website, posters, press release and live final</li><li>Credit in the winning music video</li><li>A short video for your brand, made by Lukewarm Volcano</li></ul></div><div class="lv"><p class="ln">PARTNER</p><p class="ls">Cash or a prize</p><ul><li>Your logo on the website, posters and press release</li><li>Your name on a prize, like studio time, gear or vouchers</li><li>Thanks on the night at the live final</li><li>Shout outs on @nextnotemusic</li></ul></div><div class="lv"><p class="ln">SUPPORTER</p><p class="ls">Small business or organisation</p><ul><li>Your logo on the website</li><li>Thanks on the night at the live final</li><li>A shout out on @nextnotemusic</li></ul></div></div>
-<p class="note">Full details and prices are in the sponsor pack. Every partnership can be shaped around what suits you.</p>
+<p class="lead" style="margin-bottom:30px">Type your company name, pick a level, and see exactly where your name goes.</p>
+
+<style>
+.inv{margin-top:8px}
+.invtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:start}
+.step{font-family:'Special Elite',monospace;font-size:14px;letter-spacing:1.5px;color:#2EE6D6;margin:0 0 10px}
+.brand{width:100%;background:#F2EEE6;color:#141414;border:3px solid #141414;box-shadow:6px 6px 0 #2EE6D6;padding:14px 16px;font-family:'Saira Stencil One',sans-serif;font-size:22px;outline:none}
+.brand:focus{box-shadow:6px 6px 0 #B6FF2E}
+.tiers{display:grid;gap:12px;margin-top:26px}
+.tier{text-align:left;background:transparent;color:#F2EEE6;border:3px solid rgba(242,238,230,.4);padding:16px 18px;cursor:pointer;font:inherit;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;transition:border-color .15s,background .15s,transform .15s}
+.tier:hover{border-color:#F2EEE6;transform:translateX(4px)}
+.tier .dot{width:18px;height:18px;border:3px solid currentColor;border-radius:50%;grid-row:span 2}
+.tier b{font-family:'Saira Stencil One',sans-serif;font-weight:400;font-size:24px;line-height:1}
+.tier small{font-family:'Special Elite',monospace;font-size:14px;opacity:.85}
+.tier[aria-pressed="true"]{background:#B6FF2E;color:#141414;border-color:#141414;box-shadow:6px 6px 0 #2EE6D6}
+.tier[aria-pressed="true"] .dot{background:#141414}
+.perks{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.perks li{display:flex;gap:10px;font-size:17px;align-items:flex-start}
+.perks li::before{content:'';flex:0 0 18px;height:18px;margin-top:4px;background:#B6FF2E;clip-path:polygon(14% 52%,0 66%,38% 100%,100% 22%,86% 8%,38% 72%)}
+.perks li.off{opacity:.35}
+.perks li.off::before{background:#F2EEE6;clip-path:polygon(20% 8%,8% 20%,38% 50%,8% 80%,20% 92%,50% 62%,80% 92%,92% 80%,62% 50%,92% 20%,80% 8%,50% 38%)}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.mk{position:relative;border:3px solid #F2EEE6;background:#1d1d1d;overflow:hidden;transition:opacity .25s,filter .25s;display:flex;flex-direction:column}
+.mk .cap{font-family:'Special Elite',monospace;font-size:13px;letter-spacing:1px;padding:8px 10px;border-top:3px solid #F2EEE6;background:#141414;margin-top:auto;display:flex;flex-direction:column;gap:2px}
+.mk .cap em{font-style:normal;color:#B6FF2E}
+.mk.lock{opacity:.35;filter:grayscale(1)}
+.mk.lock .cap em{color:#F2EEE6}
+.nm{color:#B6FF2E;transition:color .2s}
+.flash .nm{animation:nmf .6s}
+@keyframes nmf{0%{color:#fff;text-shadow:0 0 18px #B6FF2E}100%{text-shadow:none}}
+.poster{grid-column:span 2;grid-row:span 2}
+.site{grid-column:span 4}
+.stage{grid-column:span 4}
+.vid{grid-column:span 2}
+.soc{grid-column:span 2}
+.prz{grid-column:span 2}
+.pv{flex:1;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:150px}
+.poster .pv{background:linear-gradient(160deg,#1f3b36,#141414 70%);justify-content:space-between;min-height:360px}
+.pz-t{font-family:'Saira Stencil One',sans-serif;font-size:clamp(26px,2.5vw,34px);line-height:.9;text-transform:uppercase;margin:0}
+.pz-t span{color:#B6FF2E}
+.pz-s{font-family:'Special Elite',monospace;font-size:13px;margin:0;opacity:.8}
+.pres{font-family:'Saira Stencil One',sans-serif;font-size:15px;text-transform:uppercase;margin:0}
+.strip{border-top:2px solid rgba(242,238,230,.3);padding-top:10px;font-size:12px;font-family:'Special Elite',monospace;letter-spacing:1px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.strip .lg{border:1px dashed rgba(242,238,230,.4);padding:3px 8px}
+.strip .lg.nm{border-color:#B6FF2E}
+.browser{background:#F2EEE6;color:#141414;padding:0}
+.bbar{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#ddd6ca;font-size:12px;font-family:'Special Elite',monospace}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#141414;opacity:.3}
+.bbar span{margin-left:8px;background:#F2EEE6;padding:2px 10px;flex:1}
+.bhero{background:#141414;color:#F2EEE6;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bhero p{margin:0}
+.bh1{font-family:'Saira Stencil One',sans-serif;font-size:26px;line-height:.95;text-transform:uppercase}
+.bh1 span{color:#B6FF2E}
+.bfoot{padding:10px 18px;font-size:12px;font-family:'Special Elite',monospace;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stage .pv{background:radial-gradient(ellipse at 50% 120%,rgba(46,230,214,.35),transparent 60%),#0c0c0c;align-items:center;text-align:center;min-height:190px}
+.screen{border:3px solid #333;background:#000;padding:14px 26px;box-shadow:0 0 40px rgba(182,255,46,.18)}
+.screen p{margin:0}
+.lights{display:flex;gap:24px;justify-content:center}
+.lights i{width:10px;height:10px;border-radius:50%;background:#B6FF2E;box-shadow:0 0 16px 4px rgba(182,255,46,.6);animation:bl 2.4s infinite}
+.lights i:nth-child(2){animation-delay:.4s}.lights i:nth-child(3){animation-delay:.8s}.lights i:nth-child(4){animation-delay:1.2s}
+@keyframes bl{50%{opacity:.35}}
+.vid .pv{background:#000;align-items:center;text-align:center}
+.soc .pv{background:#F2EEE6;color:#141414;gap:6px}
+.soc .h{display:flex;gap:8px;align-items:center;font-weight:800;font-size:14px}
+.soc .h i{width:26px;height:26px;border-radius:50%;background:#141414;display:inline-block}
+.soc p{margin:0;font-size:15px;line-height:1.35}
+.soc .nm{color:#141414;background:#B6FF2E;padding:0 3px}
+.prz .pv{background:#B6FF2E;color:#141414;text-align:center;align-items:center}
+.prz .nm{color:#141414}
+.prz .nm,.soc .nm{transition:none}
+.reach{margin-top:52px}
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:3px solid #F2EEE6;position:relative}
+.tl div{padding:16px 14px;border-right:3px solid #F2EEE6;position:relative}
+.tl div:last-child{border-right:0}
+.tl b{display:block;font-family:'Saira Stencil One',sans-serif;font-weight:400;font-size:22px;color:#B6FF2E;line-height:1}
+.tl span{display:block;font-size:15px;margin-top:6px}
+.tl small{display:block;font-family:'Special Elite',monospace;font-size:12px;margin-top:8px;color:#2EE6D6}
+.tl div.dim{opacity:.35}
+.invcta{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:30px}
+.invcta p{margin:0;font-size:17px;color:#BDB6AC;max-width:520px}
+@media (max-width:980px){.invtop{grid-template-columns:1fr}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.poster,.site,.stage,.vid,.soc,.prz{grid-column:span 2}.poster{grid-row:auto}.poster .pv{min-height:300px}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.tl div{border-bottom:3px solid #F2EEE6}.tl div:nth-child(2n){border-right:0}}
+@media (prefers-reduced-motion:reduce){.lights i{animation:none}.flash .nm{animation:none}}
+</style>
+<div class="inv" id="inv">
+ <div class="invtop">
+  <div>
+   <p class="step">STEP 1 · TYPE YOUR NAME</p>
+   <input class="brand" id="brandIn" maxlength="26" placeholder="Your brand" aria-label="Your company or brand name" autocomplete="organization">
+   <p class="step" style="margin-top:28px">STEP 2 · PICK A LEVEL</p>
+   <div class="tiers" role="group" aria-label="Partnership level">
+    <button type="button" class="tier" data-t="h" aria-pressed="true"><span class="dot"></span><b>HEADLINE PARTNER</b><small>One only. Your name on the whole thing.</small></button>
+    <button type="button" class="tier" data-t="p" aria-pressed="false"><span class="dot"></span><b>PARTNER</b><small>Cash or a prize, with your name on it.</small></button>
+    <button type="button" class="tier" data-t="s" aria-pressed="false"><span class="dot"></span><b>SUPPORTER</b><small>For local businesses and organisations.</small></button>
+   </div>
+   <ul class="perks" id="perks"></ul>
+  </div>
+  <div>
+   <p class="step">STEP 3 · SEE WHERE YOUR NAME GOES</p>
+   <div class="wall" id="wall">
+    <div class="mk poster" data-on="h p s"><div class="pv"><div><p class="pres" data-only="h">Presented by <span class="nm">YOUR BRAND</span></p></div><div><p class="pz-t">Your music.<br><span>Your moment.</span></p><p class="pz-s">ENTRIES OPEN 1 MARCH 2027 · NEXTNOTE.IE</p></div><div class="strip"><span data-only="p">PARTNERS</span><span data-only="s">SUPPORTED BY</span><span class="lg nm" data-only="p s">YOUR BRAND</span><span class="lg">LOGO</span><span class="lg">LOGO</span></div></div><div class="cap">POSTERS AND FLYERS <em data-c>INCLUDED</em></div></div>
+    <div class="mk site browser" data-on="h p s"><div class="bbar"><i></i><i></i><i></i><span>nextnote.ie</span></div><div class="bhero"><p class="bh1">Next Note<br><span>2027</span></p><p class="pres" data-only="h">Presented by <span class="nm">YOUR BRAND</span></p></div><div class="bfoot"><b>OUR PARTNERS</b><span class="nm" data-only="p s" style="color:#141414;background:#B6FF2E;padding:1px 6px">YOUR BRAND</span><span>· · ·</span></div><div class="cap">THE WEBSITE, ALL YEAR <em data-c>INCLUDED</em></div></div>
+    <div class="mk stage" data-on="h p s"><div class="pv"><div class="lights"><i></i><i></i><i></i><i></i></div><div class="screen"><p class="pz-t" style="font-size:28px">LIVE <span>FINAL</span></p><p class="pres" data-only="h" style="margin-top:6px">Presented by <span class="nm">YOUR BRAND</span></p><p class="pres" data-only="p s" style="margin-top:6px">Thanks to <span class="nm">YOUR BRAND</span></p></div></div><div class="cap">ON SCREEN AND ON STAGE, 3 JULY <em data-c>INCLUDED</em></div></div>
+    <div class="mk vid" data-on="h"><div class="pv"><p class="pz-s" style="opacity:.6">END CREDITS</p><p class="pres">Next Note presented by</p><p class="pres nm" style="font-size:22px">YOUR BRAND</p></div><div class="cap">THE WINNING VIDEO <em data-c>INCLUDED</em></div></div>
+    <div class="mk soc" data-on="h p s"><div class="pv"><div class="h"><i></i>@nextnotemusic</div><p>Massive thanks to <span class="nm">YOUR BRAND</span> for backing Next Note 2027. Let's find Ireland's next big act. #NextNoteComp</p></div><div class="cap">SOCIAL SHOUT OUTS <em data-c>INCLUDED</em></div></div>
+    <div class="mk prz" data-on="p"><div class="pv"><p class="pz-s">THE TOP FIVE WIN</p><p class="pres" style="font-size:20px">The <span class="nm">YOUR BRAND</span> Prize</p></div><div class="cap">A PRIZE IN YOUR NAME <em data-c>INCLUDED</em></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="reach">
+  <p class="step">SEEN FROM LAUNCH TO PREMIERE</p>
+  <div class="tl" id="tl">
+   <div data-on="h p s"><b>Jan</b><span>Launch, press and posters</span><small>ANNOUNCED AS A PARTNER</small></div>
+   <div data-on="h p s"><b>1 Mar</b><span>Entries open across Ireland</span><small>ON THE SITE AND SOCIALS</small></div>
+   <div data-on="h p s"><b>Mar to May</b><span>Every entrant shares their pass and song</span><small>THREE MONTHS OF SHARES</small></div>
+   <div data-on="h p"><b>18 Jun</b><span>Top five announced</span><small>PRIZE NAMED ON THE NIGHT</small></div>
+   <div data-on="h p s"><b>3 Jul</b><span>The live final</span><small>ON SCREEN AND ON STAGE</small></div>
+   <div data-on="h"><b>Autumn</b><span>The winning video premieres</span><small>IN THE END CREDITS</small></div>
+  </div>
+ </div>
+ <div class="invcta"><a class="btn" href="mailto:info@nextnote.ie?subject=Partnering%20with%20Next%20Note%202027" id="invMail">GET THE SPONSOR PACK</a><p>Full details and prices are in the sponsor pack. Every partnership can be shaped around what suits you.</p></div>
+</div>
+<script>
+(function(){
+var P={h:['Your name on the competition: Next Note presented by you','Top billing on the website, posters, press release and live final','Credit in the winning music video','A short video for your brand, made by Lukewarm Volcano','Shout outs on @nextnotemusic'],
+p:['Your logo on the website, posters and press release','Your name on a prize, like studio time, gear or vouchers','Thanks on the night at the live final','Shout outs on @nextnotemusic'],
+s:['Your logo on the website','Thanks on the night at the live final','A shout out on @nextnotemusic']};
+var root=document.getElementById('inv');if(!root)return;
+var inp=document.getElementById('brandIn'),wall=document.getElementById('wall'),perks=document.getElementById('perks'),mail=document.getElementById('invMail');
+var tier='h';
+var LBL={h:'Headline Partner',p:'Partner',s:'Supporter'};
+function nm(){var v=(inp.value||'').trim();return v?v:'YOUR BRAND';}
+function render(){
+ root.querySelectorAll('.nm').forEach(function(e){e.textContent=nm();});
+ root.querySelectorAll('[data-on]').forEach(function(e){var on=e.getAttribute('data-on').split(' ').indexOf(tier)>-1;if(e.classList.contains('mk')){e.classList.toggle('lock',!on);var c=e.querySelector('[data-c]');if(c)c.textContent=on?'INCLUDED':(e.getAttribute('data-on')==='h'?'HEADLINE ONLY':'NOT AT THIS LEVEL');}else{e.classList.toggle('dim',!on);}});
+ root.querySelectorAll('[data-only]').forEach(function(e){e.style.display=e.getAttribute('data-only').split(' ').indexOf(tier)>-1?'':'none';});
+ var have=P[tier];perks.innerHTML='';
+ have.forEach(function(t){var li=document.createElement('li');li.textContent=t;perks.appendChild(li);});
+ if(tier!=='h'){['Credit in the winning music video'].forEach(function(t){var li=document.createElement('li');li.className='off';li.textContent=t+' (Headline only)';perks.appendChild(li);});}
+ var v=(inp.value||'').trim();
+ mail.href='mailto:info@nextnote.ie?subject='+encodeURIComponent('Partnering with Next Note 2027'+(v?': '+v:''))+'&body='+encodeURIComponent('Hi David,\n\nWe\'re interested in the '+LBL[tier]+' level for Next Note 2027'+(v?' ('+v+')':'')+'. Could you send us the sponsor pack?\n\nThanks,\n');
+}
+inp.addEventListener('input',function(){render();wall.classList.remove('flash');void wall.offsetWidth;wall.classList.add('flash');});
+root.querySelectorAll('.tier').forEach(function(b){b.addEventListener('click',function(){tier=b.getAttribute('data-t');root.querySelectorAll('.tier').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render();});});
+render();
+})();
+</script>
+
 
 <h2>Prizes and in kind support</h2>
 <div class="inkind"><p>Not every partnership has to be cash. Studios, venues, gear shops, media and local businesses can all get involved with something of their own: studio time, mixing and mastering, a venue for a heat or the final, gear for the top five, or airtime for the winner.</p><p style="margin:0">Arts, music and community organisations are welcome as supporters too, with no funding needed. Having your name alongside ours helps young acts and their parents trust that this is the real thing.</p></div>
