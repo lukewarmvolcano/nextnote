@@ -97,6 +97,13 @@ footer{max-width:none;margin:0;padding:24px;text-align:center;border-top:0}
 <p class="eyebrow">THE IDEA</p><h2>Why Next Note</h2>
 
 <style>
+.st{background:#141414;color:#F2EEE6;border:3px solid #141414;box-shadow:10px 10px 0 #2EE6D6;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:40px}
+.stbig{margin:0;font-family:'Saira Stencil One',sans-serif;font-size:clamp(30px,3.8vw,52px);line-height:1;text-transform:uppercase}
+.stbig span{color:#B6FF2E;text-shadow:0 0 26px rgba(182,255,46,.35)}
+.stside{border-left:3px solid #B6FF2E;padding-left:22px}
+.stside p{margin:0 0 14px;font-size:18px;color:#D8D2C8}
+.stside b{color:#F2EEE6}
+@media (max-width:860px){.st{grid-template-columns:1fr}}
 .pf{display:grid;grid-template-columns:1fr 1fr;gap:0;border:3px solid #141414;margin-bottom:34px}
 .pf>div{padding:clamp(20px,3vw,34px)}
 .pf .pb{background:#fff}
@@ -120,9 +127,9 @@ footer{max-width:none;margin:0;padding:24px;text-align:center;border-top:0}
 .pl p{margin:0;font-size:16px;color:#D8D2C8}
 @media (max-width:860px){.pf{grid-template-columns:1fr}.pf .arrow{left:50%;top:-26px;transform:translateX(-50%) rotate(90deg)}.pillars{grid-template-columns:1fr}}
 </style>
-<div class="pf">
- <div class="pb"><p class="lab">THE PROBLEM</p><p class="big">A proper music video costs <s>thousands</s>.</p><p class="sm">Most emerging acts never get one, and it is often the thing that gets them noticed.</p></div>
- <div class="fx"><span class="arrow" aria-hidden="true">&rarr;</span><p class="lab">THE FIX</p><p class="big">One act gets a video worth up to <span>&euro;5,000.</span></p><p class="sm">Made properly by a real crew, plus time in a real studio.</p></div>
+<div class="st">
+ <p class="stbig">Ireland isn't short of talent.<br>It's short of <span>breaks.</span></p>
+ <div class="stside"><p>Every county has acts writing songs good enough to go somewhere. What most of them never get is the thing that gets them noticed: a professional music video and a real stage.</p><p style="margin:0"><b>Next Note gives one act both.</b></p></div>
 </div>
 <div class="pillars">
  <div class="pl"><div class="top"><span class="pi"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6"/><path d="M12 16v6"/><path d="M2 12h6"/><path d="M16 12h6"/><path d="M5 5l3.5 3.5"/><path d="M15.5 15.5L19 19"/><path d="M19 5l-3.5 3.5"/><path d="M8.5 15.5L5 19"/></svg></span><span class="pn">01</span></div><b>A real first break</b><p>Not a voucher or a pat on the back. A finished, professional music video the act owns and can use to grow.</p></div>
@@ -366,6 +373,10 @@ render();
 .kside .kbig span{background:#B6FF2E;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .kside p{margin:0 0 20px;font-size:17px}
 .kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ksteps{list-style:none;counter-reset:k;margin:0 0 24px;padding:0;display:grid;gap:12px}
+.ksteps li{counter-increment:k;position:relative;padding:12px 14px 12px 54px;border:2px solid #141414;background:#F2EEE6;font-size:15px;line-height:1.4}
+.ksteps li::before{content:counter(k);position:absolute;left:12px;top:12px;width:30px;height:30px;background:#141414;color:#B6FF2E;display:flex;align-items:center;justify-content:center;font-family:'Saira Stencil One',sans-serif;font-size:18px}
+.ksteps b{display:block;font-family:'Saira Stencil One',sans-serif;font-weight:400;font-size:17px;text-transform:uppercase;margin-bottom:2px}
 .kt{background:#F2EEE6;border:2px solid #141414;padding:16px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .kt:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #141414}
 .ki{display:inline-flex;width:48px;height:48px;align-items:center;justify-content:center;background:#141414;color:#B6FF2E;margin-bottom:10px}
@@ -379,7 +390,7 @@ render();
 @media (max-width:520px){.kgrid{grid-template-columns:1fr}}
 </style>
 <div class="inkind"><div class="kwrap">
-<div class="kside"><p class="kbig">Bring what you're <span>good at.</span></p><p>Not every partnership has to be cash. Studios, venues, gear shops, media and local businesses can all get involved with something of their own, and your name goes on it.</p><a class="btn" href="mailto:info@nextnote.ie?subject=In%20kind%20support%20for%20Next%20Note%202027">OFFER SOMETHING</a></div>
+<div class="kside"><p class="kbig">Bring what you're <span>good at.</span></p><p>Not every partnership has to be cash. Studios, venues, gear shops, media and local businesses can all get involved with something of their own, and your name goes on it.</p><ol class="ksteps"><li><b>Tell us what you can offer.</b> Time, space, gear, airtime or something we haven't thought of.</li><li><b>We agree where your name goes.</b> On the prize, the posters, the site or the night.</li><li><b>You're credited from launch to final.</b> And thanked on stage on 3 July.</li></ol><a class="btn" href="mailto:info@nextnote.ie?subject=In%20kind%20support%20for%20Next%20Note%202027">OFFER SOMETHING</a></div>
 <div class="kgrid">
 <div class="kt"><span class="ki"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/><path d="M8 22h8"/></svg></span><b>Studio time</b><p>Record the winning track in a real studio.</p><span class="kc">A STUDIO PRIZE IN YOUR NAME</span></div><div class="kt"><span class="ki"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V14"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg></span><b>Mixing and mastering</b><p>Make the winning song sound release ready.</p><span class="kc">YOUR NAME ON IT</span></div><div class="kt"><span class="ki"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span><b>A venue</b><p>Host the live final, a launch night or a showcase.</p><span class="kc">LIVE AT YOUR VENUE</span></div><div class="kt"><span class="ki"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11.9 12.1 4.514-4.514"/><path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z"/><path d="m6 16 2 2"/><path d="M8.2 9.9C8.7 8.8 9.8 8 11 8c2.8 0 5 2.2 5 5 0 1.2-.8 2.3-1.9 2.8l-.9.4A2 2 0 0 0 12 18a4 4 0 0 1-4 4c-3.3 0-6-2.7-6-6a4 4 0 0 1 4-4 2 2 0 0 0 1.8-1.2z"/></svg></span><b>Gear</b><p>Instruments, kit or vouchers for the top five.</p><span class="kc">YOUR NAME ON IT</span></div><div class="kt"><span class="ki"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="2"/><path d="M7 9l10-6"/><circle cx="8" cy="15" r="2"/><path d="M14 13h4"/><path d="M14 17h4"/></svg></span><b>Airtime</b><p>Play the winner, or the whole top five, on air.</p><span class="kc">AS HEARD ON YOUR STATION</span></div><div class="kt sup"><span class="ki"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-4-4-4 3-2-2-6 6 6 6 3-3"/><path d="M16 8l4 4"/><path d="M12 11l5 5"/><path d="M10 14l3 3"/></svg></span><b>Supporters</b><p>Arts, music and community groups, no funding needed. Your name helps young acts and parents trust it.</p><span class="kc">LOGO ON THE SITE</span></div>
 </div>
