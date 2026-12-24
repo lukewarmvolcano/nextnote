@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /preview-2027.html
+Disallow: /ga/preview-2027.html
+Disallow: /entrants-2027/
+Disallow: /pass.html
+Disallow: /consent.html
+
+Sitemap: https://nextnote.ie/sitemap.xml
